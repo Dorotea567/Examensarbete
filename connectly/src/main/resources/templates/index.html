@@ -12,7 +12,7 @@
     </div>
 
     <div class="card" sec:authorize="isAuthenticated()">
-        <p>Hej <strong sec:authentication="name">användare</strong>! Du är inloggad via Keycloak.</p>
+        <p>Hej <strong th:text="${namn}">användare</strong>! Du är inloggad via Keycloak.</p>
         <p>Dina roller:
             <span class="tag" th:each="a : ${#authentication.authorities}"
                   th:if="${#strings.startsWith(a.authority, 'ROLE_')}"
