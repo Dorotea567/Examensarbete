@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · Connectly'">Connectly</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header th:fragment="header">
+    <a class="logo" th:href="@{/}">connectly<span>.</span></a>
+    <nav>
+        <a sec:authorize="hasRole('ADMIN')" class="btn ghost" th:href="@{/admin}">Admin</a>
+        <a sec:authorize="isAnonymous()" class="btn" th:href="@{/oauth2/authorization/keycloak}">Logga in</a>
+        <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" style="margin:0">
+            <button class="btn" type="submit">Logga ut</button>
+        </form>
+    </nav>
+</header>
+</body>
+</html>

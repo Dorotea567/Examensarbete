@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: connectly
+
+  # Databasen startas av compose.yaml. När du kör appen i IntelliJ läser Spring Boot
+  # compose.yaml och kopplar upp sig mot Postgres automatiskt (spring-boot-docker-compose).
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # Flyway äger schemat – Hibernate kontrollerar bara att det stämmer
+  flyway:
+    locations: classpath:db/migration
+
+  security:
+    oauth2:
+      # Webbinloggning (Thymeleaf-sidorna)
+      client:
+        registration:
+          keycloak:
+            client-id: ${KEYCLOAK_CLIENT_ID:connectly-app}
+            client-secret: ${KEYCLOAK_CLIENT_SECRET:dev-secret-change-me}
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope: openid,profile,email
+        provider:
+          keycloak:
+            # Endpoints anges explicit så att appen kan starta även om Keycloak inte är igång än.
+            authorization-uri: ${KEYCLOAK_URL:http://localhost:8081}/realms/connectly/protocol/openid-connect/auth
+            token-uri: ${KEYCLOAK_URL:http://localhost:8081}/realms/connectly/protocol/openid-connect/token
+            user-info-uri: ${KEYCLOAK_URL:http://localhost:8081}/realms/connectly/protocol/openid-connect/userinfo
+            jwk-set-uri: ${KEYCLOAK_URL:http://localhost:8081}/realms/connectly/protocol/openid-connect/certs
+            user-name-attribute: preferred_username
+      # REST-API:t (/api/**) – tar emot JWT från Keycloak
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_URL:http://localhost:8081}/realms/connectly
+          jwk-set-uri: ${KEYCLOAK_URL:http://localhost:8081}/realms/connectly/protocol/openid-connect/certs
+
+  mvc:
+    problemdetails:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: when-authorized
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('Start')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+    <h1>Där kreatörer och företag hittar varandra.</h1>
+    <p class="lead">Bygg din profil, hitta uppdrag som passar just dig och träffa andra kreatörer på våra event.</p>
+
+    <div sec:authorize="isAnonymous()">
+        <a class="btn" th:href="@{/oauth2/authorization/keycloak}">Kom igång</a>
+    </div>
+
+    <div class="card" sec:authorize="isAuthenticated()">
+        <p>Hej <strong sec:authentication="name">användare</strong>! Du är inloggad via Keycloak.</p>
+        <p>Dina roller:
+            <span class="tag" th:each="a : ${#authentication.authorities}"
+                  th:if="${#strings.startsWith(a.authority, 'ROLE_')}"
+                  th:text="${#strings.substringAfter(a.authority, 'ROLE_')}">ROLE</span>
+        </p>
+    </div>
+</main>
+</body>
+</html>

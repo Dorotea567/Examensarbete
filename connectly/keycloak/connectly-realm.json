@@ -1,0 +1,75 @@
+{
+  "realm": "connectly",
+  "enabled": true,
+  "displayName": "Connectly",
+  "registrationAllowed": true,
+  "registrationEmailAsUsername": false,
+  "loginWithEmailAllowed": true,
+  "resetPasswordAllowed": true,
+  "internationalizationEnabled": true,
+  "supportedLocales": ["sv", "en"],
+  "defaultLocale": "sv",
+  "roles": {
+    "realm": [
+      { "name": "CREATOR", "description": "Kreatör" },
+      { "name": "COMPANY", "description": "Företag" },
+      { "name": "ADMIN", "description": "Administratör" }
+    ]
+  },
+  "defaultRole": {
+    "name": "default-roles-connectly",
+    "composite": true,
+    "composites": { "realm": ["offline_access", "uma_authorization", "CREATOR"] }
+  },
+  "clients": [
+    {
+      "clientId": "connectly-app",
+      "name": "Connectly",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "dev-secret-change-me",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "rootUrl": "http://localhost:8080",
+      "redirectUris": ["http://localhost:8080/*"],
+      "webOrigins": ["http://localhost:8080"],
+      "attributes": { "post.logout.redirect.uris": "http://localhost:8080/*" },
+      "protocolMappers": [
+        {
+          "name": "realm roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "kreator", "email": "kreator@example.com", "emailVerified": true,
+      "firstName": "Klara", "lastName": "Kreatör", "enabled": true,
+      "credentials": [{ "type": "password", "value": "kreator", "temporary": false }],
+      "realmRoles": ["default-roles-connectly", "CREATOR"]
+    },
+    {
+      "username": "foretag", "email": "foretag@example.com", "emailVerified": true,
+      "firstName": "Fia", "lastName": "Företag", "enabled": true,
+      "credentials": [{ "type": "password", "value": "foretag", "temporary": false }],
+      "realmRoles": ["default-roles-connectly", "COMPANY"]
+    },
+    {
+      "username": "admin", "email": "admin@example.com", "emailVerified": true,
+      "firstName": "Ada", "lastName": "Admin", "enabled": true,
+      "credentials": [{ "type": "password", "value": "admin", "temporary": false }],
+      "realmRoles": ["default-roles-connectly", "ADMIN"]
+    }
+  ]
+}
