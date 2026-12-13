@@ -1,6 +1,7 @@
 {
   "realm": "connectly",
   "enabled": true,
+  "sslRequired": "none",
   "displayName": "Connectly",
   "registrationAllowed": true,
   "registrationEmailAsUsername": false,
@@ -13,13 +14,13 @@
     "realm": [
       { "name": "CREATOR", "description": "Kreatör" },
       { "name": "COMPANY", "description": "Företag" },
-      { "name": "ADMIN", "description": "Administratör" }
+      { "name": "ADMIN", "description": "Administratör" },
+      { "name": "default-roles-connectly", "composite": true,
+        "composites": { "realm": ["offline_access", "uma_authorization", "CREATOR"] }
+      },
+      { "name": "offline_access" },
+      { "name": "uma_authorization" }
     ]
-  },
-  "defaultRole": {
-    "name": "default-roles-connectly",
-    "composite": true,
-    "composites": { "realm": ["offline_access", "uma_authorization", "CREATOR"] }
   },
   "clients": [
     {
@@ -71,5 +72,22 @@
       "credentials": [{ "type": "password", "value": "admin", "temporary": false }],
       "realmRoles": ["default-roles-connectly", "ADMIN"]
     }
-  ]
+  ],
+  "identityProviders": [
+  {
+    "alias": "google",
+    "providerId": "google",
+    "enabled": true,
+    "config": {
+      "clientSecret": "${GOOGLE_CLIENT_SECRET}",
+      "clientId": "957034510673-psphk1pdhrlnr6ud7hp9pq2v2tqntfrt.apps.googleusercontent.com",
+      "issuer": "https://accounts.google.com"
+    }
+  }
+  ],
+  "defaultRole": {
+    "name": "default-roles-connectly",
+    "composite": true,
+    "clientRole": false
+  }
 }
