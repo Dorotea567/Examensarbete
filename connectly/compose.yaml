@@ -26,6 +26,7 @@ services:
     volumes:
       # Realmen "connectly" med roller, klient och testanvändare importeras vid start
       - ./keycloak:/opt/keycloak/data/import:ro
+      - ../keycloak-instagram-provider/target/keycloak-instagram-provider-0.0.1-SNAPSHOT.jar:/opt/keycloak/providers/keycloak-instagram-provider.jar
     labels:
       # Spring Boot ska inte försöka koppla upp sig mot Keycloak som en databas
       org.springframework.boot.ignore: "true"
