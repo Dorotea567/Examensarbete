@@ -12,7 +12,10 @@ class HomeController {
     @GetMapping("/")
     String home(@AuthenticationPrincipal OidcUser user, Model model) {
         if (user != null) {
-            model.addAttribute("namn", user.getGivenName());
+            String namn = user.getGivenName() != null
+                    ? user.getGivenName()
+                    : user.getPreferredUsername();           
+            model.addAttribute("namn", namn);
         }
         return "index";
     }
