@@ -17,6 +17,7 @@
     <name>connectly</name>
     <description>Community för kreatörer och företag – examensarbete</description>
 
+
     <properties>
         <java.version>21</java.version>
         <spring-modulith.version>2.2.0</spring-modulith.version>

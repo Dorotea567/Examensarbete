@@ -83,7 +83,17 @@
       "clientId": "957034510673-psphk1pdhrlnr6ud7hp9pq2v2tqntfrt.apps.googleusercontent.com",
       "issuer": "https://accounts.google.com"
     }
-  }
+  },
+    {
+      "alias": "instagram",
+      "providerId": "instagram_business",
+      "enabled": true,
+      "config": {
+        "clientSecret": "${INSTAGRAM_CLIENT_SECRET}",
+        "clientId": "3162996353889262",
+        "configId": "1724911542369587"
+      }
+    }
   ],
   "defaultRole": {
     "name": "default-roles-connectly",

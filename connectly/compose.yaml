@@ -21,11 +21,13 @@ services:
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin}
       KC_HTTP_PORT: 8081
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
+      INSTAGRAM_CLIENT_SECRET: ${INSTAGRAM_CLIENT_SECRET}
     ports:
       - "8081:8081"
     volumes:
       # Realmen "connectly" med roller, klient och testanvändare importeras vid start
       - ./keycloak:/opt/keycloak/data/import:ro
+      - ../keycloak-instagram-provider/target/keycloak-instagram-provider-0.0.1-SNAPSHOT.jar:/opt/keycloak/providers/keycloak-instagram-provider.jar
     labels:
       # Spring Boot ska inte försöka koppla upp sig mot Keycloak som en databas
       org.springframework.boot.ignore: "true"
