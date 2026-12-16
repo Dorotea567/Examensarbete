@@ -53,6 +53,7 @@ public class ProfileService {
                 .replace("å","a")
                 .replace("ä", "a")
                 .replace("ö", "o")
+                .replaceAll("[^a-z0-9]+", "-")
                 .replaceAll("^-|-$", "");
 
        return slug.isEmpty()? "kreator": slug;
