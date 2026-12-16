@@ -2,7 +2,7 @@ CREATE TABLE profile
 (
     id UUID PRIMARY KEY,
     user_id UUID NOT NULL UNIQUE REFERENCES app_user (id),
-    slug VARCHAR(100)	NOT NULL UNIQUE,
+    slug VARCHAR(100) NOT NULL UNIQUE,
     display_name VARCHAR(255) NOT NULL,
     bio TEXT,
     niche VARCHAR(100),
