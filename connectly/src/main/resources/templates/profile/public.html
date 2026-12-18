@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="sv" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-<head th:replace="~{layout :: head(${name} + 's Profil')}"></head>
+<head th:replace="~{layout :: head(${profile.displayName + 's profil'})}"></head>
 <body>
 <header th:replace="~{layout :: header}"></header>
 <main>
