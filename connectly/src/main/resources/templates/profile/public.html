@@ -5,6 +5,7 @@
 <header th:replace="~{layout :: header}"></header>
 <main>
     <h1 th:text="${profile.displayName}">Namn</h1>
+    <p th:src="${profile.avatarUrl}">Profilbild</p>
     <p th:if="${profile.bio}" th:text="${profile.bio}">Bio</p>
     <p th:if="${profile.niche}" th:text="${profile.niche}">Niche</p>
     <p th:if="${profile.location}" th:text="${profile.location}">Stad</p>

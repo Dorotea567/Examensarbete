@@ -5,6 +5,7 @@
 <header th:replace="~{layout :: header}"></header>
 <main>
     <h1 th:text="${profile.displayName}">Namn</h1>
+    <a th:src="${profile.avatarUrl}">Profilbild</a>
     <p>Din länk: /p/<span th:text="${profile.slug}">slug</span></p>
     <a th:href="@{/profile/me/edit}">Redigera Profil</a>
     <p th:if="${profile.bio}" th:text="${profile.bio}">Bio</p>

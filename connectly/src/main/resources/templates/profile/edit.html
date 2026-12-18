@@ -6,8 +6,15 @@
 <main>
     <h1>Redigera profil</h1>
 
+
     <!-- 1. FORMULÄRET: th:action = vart det skickas, th:object = vilket objekt fälten hör till -->
     <form th:action="@{/profile/me/edit}" th:object="${form}" method="post">
+
+        <label>ProfilBild
+            <input th:src="${profile.avatarUrl}">
+        </label>
+        <p th:if="${#fields.hasErrors('avatarUrl')}" th:errors="*{avatarUrl()}">Fel</p>
+
 
         <!-- 2. ETT FÄLT = label + input + felrad. *{...} betyder "fältet i form" -->
         <label>Namn
