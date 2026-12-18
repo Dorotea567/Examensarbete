@@ -6,6 +6,7 @@
 <main>
     <h1 th:text="${profile.displayName}">Namn</h1>
     <p>Din länk: /p/<span th:text="${profile.slug}">slug</span></p>
+    <a th:href="@{/profile/me/edit}">Redigera Profil</a>
     <p th:if="${profile.bio}" th:text="${profile.bio}">Bio</p>
     <p th:if="${profile.niche}" th:text="${profile.niche}">Niche</p>
     <p th:if="${profile.location}" th:text="${profile.location}">Stad</p>

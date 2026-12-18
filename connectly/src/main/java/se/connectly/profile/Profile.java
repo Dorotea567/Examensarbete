@@ -95,4 +95,13 @@ public class Profile {
     public UUID getUserId() {
         return userId;
     }
+
+    public void update(String displayName, String bio, String niche, String instagramHandle, String location){
+       this.displayName = displayName;
+       this.bio = bio;
+       this.niche = niche;
+       this.instagramHandle = instagramHandle;
+       this.location = location;
+
+    }
 }

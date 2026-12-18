@@ -33,6 +33,17 @@ public class ProfileService {
 
     }
 
+    @Transactional
+    public void updateMyProfile(String keycloakId, ProfileForm form){
+        Profile profile = getOrCreateMyProfile(keycloakId);
+
+        profile.update(
+                form.displayName(),
+                form.bio(), form.niche(),
+                form.instagramHandle(),
+                form.location());
+    }
+
     private Profile createProfile(AppUser user){
 
         String name = user.getDisplayName();
