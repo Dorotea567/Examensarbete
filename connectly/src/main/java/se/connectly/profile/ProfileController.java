@@ -1,14 +1,14 @@
 package se.connectly.profile;
 
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 @Controller
 class ProfileController {
@@ -41,6 +41,16 @@ class ProfileController {
         }
         service.updateMyProfile(user.getSubject(),form);
         return "redirect:/profile/me";
+    }
+
+    @GetMapping("/p/{slug}")
+    String publicProfile(@PathVariable String slug, Model model){
+       Profile profile = service.findBySlug(slug)
+               .orElseThrow(() ->
+                       new ResponseStatusException(HttpStatus.NOT_FOUND));
+       model.addAttribute("profile", profile);
+
+       return "profile/public";
     }
 
 
