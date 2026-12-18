@@ -1,0 +1,30 @@
+package se.connectly.profile;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public record ProfileForm(
+        @NotBlank @Size(max = 255)
+        String displayName,
+
+        @Size(max = 1000)
+        String bio,
+
+        @Size(max = 100)
+        String niche,
+
+        @Size(max = 100)
+        String instagramHandle,
+
+        @Size(max = 100)
+        String location
+) {
+        static ProfileForm from(Profile profile){
+                return new ProfileForm(
+                        profile.getDisplayName(),
+                        profile.getBio(),
+                        profile.getNiche(),
+                        profile.getInstagramHandle(),
+                        profile.getLocation());
+        }
+}

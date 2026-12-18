@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Redigera profil')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+    <h1>Redigera profil</h1>
+
+    <!-- 1. FORMULÄRET: th:action = vart det skickas, th:object = vilket objekt fälten hör till -->
+    <form th:action="@{/profile/me/edit}" th:object="${form}" method="post">
+
+        <!-- 2. ETT FÄLT = label + input + felrad. *{...} betyder "fältet i form" -->
+        <label>Namn
+            <input th:field="*{displayName}">
+        </label>
+        <p th:if="${#fields.hasErrors('displayName')}" th:errors="*{displayName}">Fel</p>
+
+        <!-- 3. Bio är längre text, därför textarea i stället för input -->
+        <label>Bio
+            <textarea th:field="*{bio}" rows="4"></textarea>
+        </label>
+        <p th:if="${#fields.hasErrors('bio')}" th:errors="*{bio}">Fel</p>
+
+        <label>Nisch
+            <input th:field="*{niche}">
+        </label>
+        <p th:if="${#fields.hasErrors('niche')}" th:errors="*{niche}">Fel</p>
+
+        <label>Instagram (utan @)
+            <input th:field="*{instagramHandle}">
+        </label>
+        <p th:if="${#fields.hasErrors('instagramHandle')}" th:errors="*{instagramHandle}">Fel</p>
+
+        <label>Ort
+            <input th:field="*{location}">
+        </label>
+        <p th:if="${#fields.hasErrors('location')}" th:errors="*{location}">Fel</p>
+
+        <!-- 4. Knappen skickar formuläret med POST till /profile/me/edit -->
+        <button class="btn" type="submit">Spara</button>
+        <a th:href="@{/profile/me}">Avbryt</a>
+    </form>
+</main>
+</body>
+</html>
+ 

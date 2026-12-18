@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head(${profile.displayName + 's profil'})}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+    <h1 th:text="${profile.displayName}">Namn</h1>
+    <p th:if="${profile.bio}" th:text="${profile.bio}">Bio</p>
+    <p th:if="${profile.niche}" th:text="${profile.niche}">Niche</p>
+    <p th:if="${profile.location}" th:text="${profile.location}">Stad</p>
+    <a th:if="${profile.instagramHandle}"
+       th:href="'https://instagram.com/' + ${profile.instagramHandle}"
+       th:text="'@' + ${profile.instagramHandle}">@namn</a>
+</main>
+</body>
+</html>

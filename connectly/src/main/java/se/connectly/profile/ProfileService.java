@@ -1,0 +1,83 @@
+package se.connectly.profile;
+
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import se.connectly.user.AppUser;
+import se.connectly.user.UserService;
+import java.util.Optional;
+
+
+@Service
+public class ProfileService {
+
+    private final ProfileRepository profiles;
+    private final UserService userService;
+
+    public ProfileService(ProfileRepository profiles, UserService userService) {
+        this.profiles = profiles;
+        this.userService = userService;
+    }
+
+    @Transactional
+    public Profile getOrCreateMyProfile(String keycloakId){
+        AppUser user = userService.findByKeycloakId(keycloakId)
+                .orElseThrow(()-> new IllegalStateException("Kunde inte hitta användare!"));
+
+        return profiles.findByUserId(user.getId())
+                .orElseGet(()-> createProfile(user));
+    }
+    @Transactional(readOnly = true)
+    public Optional<Profile> findBySlug(String slug){
+        return profiles.findBySlug(slug);
+
+    }
+
+    @Transactional
+    public void updateMyProfile(String keycloakId, ProfileForm form){
+        Profile profile = getOrCreateMyProfile(keycloakId);
+
+        profile.update(
+                form.displayName(),
+                form.bio(), form.niche(),
+                form.instagramHandle(),
+                form.location());
+    }
+
+    private Profile createProfile(AppUser user){
+
+        String name = user.getDisplayName();
+        if (name == null || name.isBlank()){
+            name = "Ny kreatör";
+        }
+
+        String slug = uniqueSlug(toSlug(name));
+
+        Profile profile = new Profile(user.getId(), slug, name);
+
+        return profiles.save(profile);
+    }
+
+
+    private String toSlug(String name){
+       String slug = name.toLowerCase()
+                .replace("å","a")
+                .replace("ä", "a")
+                .replace("ö", "o")
+                .replaceAll("[^a-z0-9]+", "-")
+                .replaceAll("^-|-$", "");
+
+       return slug.isEmpty()? "kreator": slug;
+    }
+
+    private String uniqueSlug(String base){
+        String slug = base;
+        int i =2;
+
+        while (profiles.findBySlug(slug).isPresent()){
+            slug = base + "-" + i;
+            i++;
+        }
+        return slug;
+    }
+}
