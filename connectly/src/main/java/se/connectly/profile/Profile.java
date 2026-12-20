@@ -31,8 +31,6 @@ public class Profile {
     private String instagramHandle;
 
     @Column(name = "avatar_url")
-    @URL(protocol = "https")
-    @Size(max = 500)
     private String avatarUrl;
 
     private String location;

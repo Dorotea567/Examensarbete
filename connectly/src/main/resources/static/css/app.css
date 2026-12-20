@@ -15,7 +15,7 @@ nav { display:flex; gap:12px; align-items:center; }
 
 
 /*
-pofilbild 
+pofilbild
  */
 .avatar { width:120px; height:120px; border-radius:50%; object-fit:cover; display:block; margin-bottom:16px; }
 .avatar-letter { display:flex; align-items:center; justify-content:center; background:var(--accent); color:#fff; font-size:48px; font-weight:800; text-transform:uppercase; }

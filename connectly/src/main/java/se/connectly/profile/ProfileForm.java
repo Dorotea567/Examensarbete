@@ -20,7 +20,8 @@ public record ProfileForm(
         @Size(max = 100)
         String location,
 
-        @URL @Size(max = 500)
+        @URL(protocol = "https")
+        @Size(max = 500)
         String avatarUrl
 ) {
         static ProfileForm from(Profile profile){

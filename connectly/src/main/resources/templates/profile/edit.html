@@ -18,9 +18,9 @@
 
         <!-- Profilbild: en https-länk till en bild. Samma mönster som de andra fälten -->
         <label>ProfilBild(länk)
-            <input th:field="${avatarUrl}" placeholder="https://...">
+            <input th:field="*{avatarUrl}" placeholder="https://...">
         </label>
-        <img th:if="${#fields.hasErrors('avatarUrl')}" th:errors="*{avatarUrl}">Fel</img>
+        <p th:if="${#fields.hasErrors('avatarUrl')}" th:errors="*{avatarUrl}">Fel</p>
 
 
         <!-- 3. Bio är längre text, därför textarea i stället för input -->
