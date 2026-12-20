@@ -1,6 +1,8 @@
 package se.connectly.profile;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Size;
+import org.hibernate.validator.constraints.URL;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -96,12 +98,13 @@ public class Profile {
         return userId;
     }
 
-    public void update(String displayName, String bio, String niche, String instagramHandle, String location){
+    public void update(String displayName, String bio, String niche, String instagramHandle, String location, String avatarUrl){
        this.displayName = displayName;
        this.bio = bio;
        this.niche = niche;
        this.instagramHandle = instagramHandle;
        this.location = location;
+       this.avatarUrl = avatarUrl;
 
     }
 }

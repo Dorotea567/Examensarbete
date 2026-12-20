@@ -4,6 +4,12 @@
 <body>
 <header th:replace="~{layout :: header}"></header>
 <main>
+    <!-- Profilbild: visas bara om det finns en länk -->
+    <img class="avatar" th:if="${profile.avatarUrl}" th:src="${profile.avatarUrl}" alt="Profilbild">
+    <!-- Reserv: första bokstaven i namnet när bild saknas -->
+    <span class="avatar avatar-letter" th:unless="${profile.avatarUrl}"
+          th:text="${#strings.substring(profile.displayName, 0, 1)}">D</span>
+
     <h1 th:text="${profile.displayName}">Namn</h1>
     <p>Din länk: /p/<span th:text="${profile.slug}">slug</span></p>
     <a th:href="@{/profile/me/edit}">Redigera Profil</a>

@@ -2,6 +2,7 @@ package se.connectly.profile;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import org.hibernate.validator.constraints.URL;
 
 public record ProfileForm(
         @NotBlank @Size(max = 255)
@@ -17,7 +18,11 @@ public record ProfileForm(
         String instagramHandle,
 
         @Size(max = 100)
-        String location
+        String location,
+
+        @URL(protocol = "https")
+        @Size(max = 500)
+        String avatarUrl
 ) {
         static ProfileForm from(Profile profile){
                 return new ProfileForm(
@@ -25,6 +30,7 @@ public record ProfileForm(
                         profile.getBio(),
                         profile.getNiche(),
                         profile.getInstagramHandle(),
-                        profile.getLocation());
+                        profile.getLocation(),
+                        profile.getAvatarUrl());
         }
 }

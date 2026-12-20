@@ -6,6 +6,7 @@
 <main>
     <h1>Redigera profil</h1>
 
+
     <!-- 1. FORMULÄRET: th:action = vart det skickas, th:object = vilket objekt fälten hör till -->
     <form th:action="@{/profile/me/edit}" th:object="${form}" method="post">
 
@@ -14,6 +15,13 @@
             <input th:field="*{displayName}">
         </label>
         <p th:if="${#fields.hasErrors('displayName')}" th:errors="*{displayName}">Fel</p>
+
+        <!-- Profilbild: en https-länk till en bild. Samma mönster som de andra fälten -->
+        <label>ProfilBild(länk)
+            <input th:field="*{avatarUrl}" placeholder="https://...">
+        </label>
+        <p th:if="${#fields.hasErrors('avatarUrl')}" th:errors="*{avatarUrl}">Fel</p>
+
 
         <!-- 3. Bio är längre text, därför textarea i stället för input -->
         <label>Bio

@@ -41,7 +41,8 @@ public class ProfileService {
                 form.displayName(),
                 form.bio(), form.niche(),
                 form.instagramHandle(),
-                form.location());
+                form.location(),
+                form.avatarUrl());
     }
 
     private Profile createProfile(AppUser user){
