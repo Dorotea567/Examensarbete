@@ -22,7 +22,14 @@ public record ProfileForm(
 
         @URL(protocol = "https")
         @Size(max = 500)
-        String avatarUrl
+        String avatarUrl,
+
+        @Size(max = 255)
+        String companyName,
+
+        @URL(protocol = "https")
+        @Size(max = 500)
+        String website
 ) {
         static ProfileForm from(Profile profile){
                 return new ProfileForm(
@@ -31,6 +38,8 @@ public record ProfileForm(
                         profile.getNiche(),
                         profile.getInstagramHandle(),
                         profile.getLocation(),
-                        profile.getAvatarUrl());
+                        profile.getAvatarUrl(),
+                        profile.getCompanyName(),
+                        profile.getWebsite());
         }
 }

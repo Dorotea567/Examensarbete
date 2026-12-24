@@ -42,7 +42,9 @@ public class ProfileService {
                 form.bio(), form.niche(),
                 form.instagramHandle(),
                 form.location(),
-                form.avatarUrl());
+                form.avatarUrl(),
+                form.companyName(),
+                form.website());
     }
 
     private Profile createProfile(AppUser user){

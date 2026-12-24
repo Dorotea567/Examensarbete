@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<html lang="sv" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
 <head th:replace="~{layout :: head('Redigera profil')}"></head>
 <body>
 <header th:replace="~{layout :: header}"></header>
@@ -43,6 +43,19 @@
             <input th:field="*{location}">
         </label>
         <p th:if="${#fields.hasErrors('location')}" th:errors="*{location}">Fel</p>
+
+        <div xmlns:sec:authorize="hasRole('COMPANY')">
+        <label>Företagsnamn
+            <input th:field="*{companyName}">
+        </label>
+        <p th:if="${#fields.hasErrors('companyName')}" th:errors="*{companyName}">Fel</p>
+
+        <label>Webbsida
+            <input th:field="*{website}">
+        </label>
+        <p th:if="${#fields.hasErrors('website')}" th:errors="*{website}">Fel</p>
+        </div>
+
 
         <!-- 4. Knappen skickar formuläret med POST till /profile/me/edit -->
         <button class="btn" type="submit">Spara</button>

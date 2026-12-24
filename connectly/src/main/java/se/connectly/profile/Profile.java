@@ -1,8 +1,6 @@
 package se.connectly.profile;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Size;
-import org.hibernate.validator.constraints.URL;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -40,6 +38,11 @@ public class Profile {
 
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt = Instant.now();
+
+    @Column(name = "company_name")
+    private String companyName;
+
+    String website;
 
    @PreUpdate
     private void onUpdate(){
@@ -98,13 +101,22 @@ public class Profile {
         return userId;
     }
 
-    public void update(String displayName, String bio, String niche, String instagramHandle, String location, String avatarUrl){
+    public String getCompanyName() {
+        return companyName;
+    }
+
+    public String getWebsite() {
+        return website;
+    }
+
+    public void update(String displayName, String bio, String niche, String instagramHandle, String location, String avatarUrl, String companyName, String website){
        this.displayName = displayName;
        this.bio = bio;
        this.niche = niche;
        this.instagramHandle = instagramHandle;
        this.location = location;
        this.avatarUrl = avatarUrl;
-
+       this.companyName = companyName;
+       this.website = website;
     }
 }

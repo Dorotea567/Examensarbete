@@ -1,0 +1,2 @@
+ALTER TABLE profile ADD COLUMN company_name VARCHAR(255);
+ALTER TABLE profile ADD COLUMN website VARCHAR(500);
