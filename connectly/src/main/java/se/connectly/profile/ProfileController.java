@@ -55,7 +55,7 @@ class ProfileController {
     }
 
     private String editView(Profile profile){
-        return profile.isCompany() ? "profile/company-edit": "profile/edit";
+        return profile.isCompany() ? "profile/company/company-edit": "profile/edit";
     }
 
     @InitBinder
