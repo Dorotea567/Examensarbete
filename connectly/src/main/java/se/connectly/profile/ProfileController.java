@@ -25,7 +25,7 @@ class ProfileController {
     String profile (@AuthenticationPrincipal OidcUser user, Model model){
         Profile profile = service.getOrCreateMyProfile(user.getSubject());
         model.addAttribute("profile", profile);
-        return "profile/me";
+        return profile.isCompany() ? "profile/company/company-me" : "profile/me";
     }
 
     @GetMapping("/profile/me/edit")
@@ -33,7 +33,7 @@ class ProfileController {
         Profile profile = service.getOrCreateMyProfile(user.getSubject());
         model.addAttribute("form", ProfileForm.from(profile));
 
-        return "profile/edit";
+        return editView(profile);
     }
 
    @PostMapping("/profile/me/edit")
@@ -51,7 +51,7 @@ class ProfileController {
                .orElseThrow(() ->
                        new ResponseStatusException(HttpStatus.NOT_FOUND));
        model.addAttribute("profile", profile);
-       return "profile/public";
+       return profile.isCompany() ? "profile/company/company-public" : "profile/public";
     }
 
     private String editView(Profile profile){
