@@ -42,7 +42,11 @@ public class Profile {
     @Column(name = "company_name")
     private String companyName;
 
-    String website;
+    private String website;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private ProfileType type;
 
    @PreUpdate
     private void onUpdate(){
@@ -51,10 +55,15 @@ public class Profile {
 
     protected Profile() {}
 
-    public Profile(UUID userId, String slug, String displayName) {
+    public Profile(UUID userId, String slug, String displayName, ProfileType type) {
         this.userId = userId;
         this.slug = slug;
         this.displayName = displayName;
+        this.type = type;
+    }
+
+    public ProfileType getType() {
+        return type;
     }
 
     public String getSlug() {
@@ -109,6 +118,14 @@ public class Profile {
         return website;
     }
 
+    public boolean isCompany(){
+        return type == ProfileType.COMPANY;
+    }
+
+    public String getHeadline(){
+       return companyName !=null && !companyName.isBlank() ? companyName : displayName;
+    }
+
     public void update(String displayName, String bio, String niche, String instagramHandle, String location, String avatarUrl, String companyName, String website){
        this.displayName = displayName;
        this.bio = bio;
@@ -119,4 +136,5 @@ public class Profile {
        this.companyName = companyName;
        this.website = website;
     }
+
 }

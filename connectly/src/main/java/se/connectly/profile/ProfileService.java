@@ -4,6 +4,7 @@ package se.connectly.profile;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import se.connectly.user.AppUser;
+import se.connectly.user.Role;
 import se.connectly.user.UserService;
 import java.util.Optional;
 
@@ -37,14 +38,18 @@ public class ProfileService {
     public void updateMyProfile(String keycloakId, ProfileForm form){
         Profile profile = getOrCreateMyProfile(keycloakId);
 
+        String companyName = profile.isCompany() ? form.companyName(): null;
+
+        String website = profile.isCompany() ? form.website(): null;
+
         profile.update(
                 form.displayName(),
                 form.bio(), form.niche(),
                 form.instagramHandle(),
                 form.location(),
                 form.avatarUrl(),
-                form.companyName(),
-                form.website());
+                companyName,
+                website);
     }
 
     private Profile createProfile(AppUser user){
@@ -56,7 +61,11 @@ public class ProfileService {
 
         String slug = uniqueSlug(toSlug(name));
 
-        Profile profile = new Profile(user.getId(), slug, name);
+        ProfileType type = user.getRole() == Role.COMPANY ?
+                ProfileType.COMPANY : ProfileType.CREATOR;
+
+        Profile profile = new Profile(user.getId(), slug, name, type);
+
 
         return profiles.save(profile);
     }

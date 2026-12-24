@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Redigera företagsprofil')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+    <!--/*@thymesVar id="form" type="se.connectly.profile.ProfileForm"*/-->
+    <h1>Redigera företagsprofil</h1>
+
+    <!-- Samma formulär (ProfileForm) och samma URL som kreatörer, men andra fält och etiketter -->
+    <form th:action="@{/profile/me/edit}" th:object="${form}" method="post">
+
+        <label>Företagsnamn
+            <input th:field="*{companyName}">
+        </label>
+        <p th:if="${#fields.hasErrors('companyName')}" th:errors="*{companyName}">Fel</p>
+
+        <label>Kontaktperson
+            <input th:field="*{displayName}">
+        </label>
+        <p th:if="${#fields.hasErrors('displayName')}" th:errors="*{displayName}">Fel</p>
+
+        <label>Logga (länk, börjar med https://)
+            <input th:field="*{avatarUrl}" placeholder="https://...">
+        </label>
+        <p th:if="${#fields.hasErrors('avatarUrl')}" th:errors="*{avatarUrl}">Fel</p>
+
+        <label>Om företaget
+            <textarea th:field="*{bio}" rows="5"></textarea>
+        </label>
+        <p th:if="${#fields.hasErrors('bio')}" th:errors="*{bio}">Fel</p>
+
+        <label>Bransch
+            <input th:field="*{niche}">
+        </label>
+        <p th:if="${#fields.hasErrors('niche')}" th:errors="*{niche}">Fel</p>
+
+        <label>Webbplats (börjar med https://)
+            <input th:field="*{website}" placeholder="https://...">
+        </label>
+        <p th:if="${#fields.hasErrors('website')}" th:errors="*{website}">Fel</p>
+
+        <label>Instagram (utan @)
+            <input th:field="*{instagramHandle}">
+        </label>
+        <p th:if="${#fields.hasErrors('instagramHandle')}" th:errors="*{instagramHandle}">Fel</p>
+
+        <label>Ort
+            <input th:field="*{location}">
+        </label>
+        <p th:if="${#fields.hasErrors('location')}" th:errors="*{location}">Fel</p>
+
+        <button class="btn" type="submit">Spara</button>
+        <a th:href="@{/profile/me}">Avbryt</a>
+    </form>
+</main>
+</body>
+</html>
