@@ -1,8 +1,6 @@
 package se.connectly.profile;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Size;
-import org.hibernate.validator.constraints.URL;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -41,6 +39,15 @@ public class Profile {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt = Instant.now();
 
+    @Column(name = "company_name")
+    private String companyName;
+
+    private String website;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private ProfileType type;
+
    @PreUpdate
     private void onUpdate(){
         updatedAt = Instant.now();
@@ -48,10 +55,15 @@ public class Profile {
 
     protected Profile() {}
 
-    public Profile(UUID userId, String slug, String displayName) {
+    public Profile(UUID userId, String slug, String displayName, ProfileType type) {
         this.userId = userId;
         this.slug = slug;
         this.displayName = displayName;
+        this.type = type;
+    }
+
+    public ProfileType getType() {
+        return type;
     }
 
     public String getSlug() {
@@ -98,13 +110,31 @@ public class Profile {
         return userId;
     }
 
-    public void update(String displayName, String bio, String niche, String instagramHandle, String location, String avatarUrl){
+    public String getCompanyName() {
+        return companyName;
+    }
+
+    public String getWebsite() {
+        return website;
+    }
+
+    public boolean isCompany(){
+        return type == ProfileType.COMPANY;
+    }
+
+    public String getHeadline(){
+       return companyName !=null && !companyName.isBlank() ? companyName : displayName;
+    }
+
+    public void update(String displayName, String bio, String niche, String instagramHandle, String location, String avatarUrl, String companyName, String website){
        this.displayName = displayName;
        this.bio = bio;
        this.niche = niche;
        this.instagramHandle = instagramHandle;
        this.location = location;
        this.avatarUrl = avatarUrl;
-
+       this.companyName = companyName;
+       this.website = website;
     }
+
 }

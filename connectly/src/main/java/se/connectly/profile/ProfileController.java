@@ -51,9 +51,13 @@ class ProfileController {
                .orElseThrow(() ->
                        new ResponseStatusException(HttpStatus.NOT_FOUND));
        model.addAttribute("profile", profile);
-
        return "profile/public";
     }
+
+    private String editView(Profile profile){
+        return profile.isCompany() ? "profile/company/company-edit": "profile/edit";
+    }
+
     @InitBinder
     void trimStrings(WebDataBinder binder) {
         binder.registerCustomEditor(String.class, new StringTrimmerEditor(true));

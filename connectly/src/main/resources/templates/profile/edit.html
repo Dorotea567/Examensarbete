@@ -4,8 +4,8 @@
 <body>
 <header th:replace="~{layout :: header}"></header>
 <main>
+    <!--/*@thymesVar id="form" type="se.connectly.profile.ProfileForm"*/-->
     <h1>Redigera profil</h1>
-
 
     <!-- 1. FORMULÄRET: th:action = vart det skickas, th:object = vilket objekt fälten hör till -->
     <form th:action="@{/profile/me/edit}" th:object="${form}" method="post">
@@ -21,7 +21,6 @@
             <input th:field="*{avatarUrl}" placeholder="https://...">
         </label>
         <p th:if="${#fields.hasErrors('avatarUrl')}" th:errors="*{avatarUrl}">Fel</p>
-
 
         <!-- 3. Bio är längre text, därför textarea i stället för input -->
         <label>Bio
@@ -51,4 +50,3 @@
 </main>
 </body>
 </html>
- 
