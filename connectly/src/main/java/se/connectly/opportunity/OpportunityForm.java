@@ -8,7 +8,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import java.time.LocalDate;
 
 public record OpportunityForm(
-        @NotBlank @Size(max = 150)
+        @NotBlank @Size(max = 100)
         String title,
 
         @NotBlank @Size(max = 5000)
