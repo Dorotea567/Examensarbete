@@ -39,7 +39,7 @@ class ProfileController {
    @PostMapping("/profile/me/edit")
     String save(@AuthenticationPrincipal OidcUser user, @Valid @ModelAttribute("form") ProfileForm form, BindingResult result){
         if (result.hasErrors()){
-            return "profile/edit";
+            return editView(service.getOrCreateMyProfile(user.getSubject()));
         }
         service.updateMyProfile(user.getSubject(),form);
         return "redirect:/profile/me";
