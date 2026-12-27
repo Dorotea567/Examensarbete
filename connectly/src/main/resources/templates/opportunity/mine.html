@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Mina uppdrag')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+    <!--/*@thymesVar id="opportunities" type="java.util.List<se.connectly.opportunity.Opportunity>"*/-->
+    <h1>Mina uppdrag</h1>
+    <p><a class="btn" th:href="@{/opportunities/new}">Nytt uppdrag</a></p>
+
+    <!-- Visas bara när listan är tom -->
+    <p th:if="${opportunities.isEmpty()}">Du har inga uppdrag än. Skapa ditt första!</p>
+
+    <!-- En ruta för varje uppdrag i listan -->
+    <div class="card" th:each="o : ${opportunities}">
+        <h2 th:text="${o.title}">Titel</h2>
+        <p><span class="tag" th:text="${o.status.name() == 'OPEN'} ? 'Öppet' : 'Stängt'">Öppet</span></p>
+        <p th:text="${o.description}">Beskrivning</p>
+        <p th:if="${o.location}">Plats: <span th:text="${o.location}">Stockholm</span></p>
+        <p th:if="${o.compensation}">Ersättning: <span th:text="${o.compensation}">5 000 kr</span></p>
+        <p th:if="${o.deadline}">Sök senast: <span th:text="${o.deadline}">2027-01-31</span></p>
+    </div>
+</main>
+</body>
+</html>

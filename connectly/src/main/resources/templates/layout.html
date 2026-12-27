@@ -16,6 +16,8 @@
             <button class="btn" type="submit">Logga ut</button>
         </form>
     </nav>
+    <a sec:authorize="hasRole('COMPANY')" class="btn ghost" th:href="@{/opportunities/mine}">Mina uppdrag</a>
+    <a sec:authorize="isAuthenticated()" class="btn ghost" th:href="@{/profile/me}">Min profil</a>
 </header>
 </body>
 </html>
