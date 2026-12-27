@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Nytt uppdrag')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+    <!--/*@thymesVar id="form" type="se.connectly.opportunity.OpportunityForm"*/-->
+    <h1>Nytt uppdrag</h1>
+
+    <form th:action="@{/opportunities/new}" th:object="${form}" method="post">
+
+        <label>Titel
+            <input th:field="*{title}">
+        </label>
+        <p th:if="${#fields.hasErrors('title')}" th:errors="*{title}">Fel</p>
+
+        <label>Beskrivning
+            <textarea th:field="*{description}" rows="6"></textarea>
+        </label>
+        <p th:if="${#fields.hasErrors('description')}" th:errors="*{description}">Fel</p>
+
+        <label>Plats
+            <input th:field="*{location}" placeholder="t.ex. Stockholm eller på distans">
+        </label>
+        <p th:if="${#fields.hasErrors('location')}" th:errors="*{location}">Fel</p>
+
+        <label>Ersättning
+            <input th:field="*{compensation}" placeholder="t.ex. 5 000 kr">
+        </label>
+        <p th:if="${#fields.hasErrors('compensation')}" th:errors="*{compensation}">Fel</p>
+
+        <label>Sista ansökningsdag
+            <input type="date" th:field="*{deadline}">
+        </label>
+        <p th:if="${#fields.hasErrors('deadline')}" th:errors="*{deadline}">Fel</p>
+
+        <button class="btn" type="submit">Publicera</button>
+    </form>
+</main>
+</body>
+</html>
