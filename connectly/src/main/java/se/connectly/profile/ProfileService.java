@@ -61,6 +61,12 @@ public class ProfileService {
         return profiles.findAllById(ids);
     }
 
+    /** De senaste företagen som har fyllt i sitt företagsnamn. Visas i bandet på startsidan. */
+    @Transactional(readOnly = true)
+    public List<Profile> findCompaniesWithName() {
+        return profiles.findTop20ByTypeAndCompanyNameIsNotNullOrderByCreatedAtDesc(ProfileType.COMPANY);
+    }
+
     private Profile createProfile(AppUser user){
 
         String name = user.getDisplayName();

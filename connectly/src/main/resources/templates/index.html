@@ -3,22 +3,71 @@
 <head th:replace="~{layout :: head('Start')}"></head>
 <body>
 <header th:replace="~{layout :: header}"></header>
-<main>
-    <h1>Där kreatörer och företag hittar varandra.</h1>
-    <p class="lead">Bygg din profil, hitta uppdrag som passar just dig och träffa andra kreatörer på våra event.</p>
+<main class="wide">
+    <section class="hero">
+        <div class="inner hero-grid">
+            <div>
+                <h1>Säg hej till ditt nästa uppdrag.</h1>
+                <p class="lead">Connectly är där kreatörer och företag hittar varandra. Gör din profil, visa vem du är och ansök direkt.</p>
+                <p class="actions">
+                    <a sec:authorize="isAnonymous()" class="btn" th:href="@{/oauth2/authorization/keycloak}">Kom igång</a>
+                    <a sec:authorize="isAuthenticated()" class="btn" th:href="@{/profile/me}">Till min profil</a>
+                    <a class="btn ghost" th:href="@{/opportunities}">Se alla uppdrag</a>
+                </p>
+            </div>
+            <!-- Bildspelet: en <div class="slide"> per bild. Pilarna sköts av js/slides.js -->
+            <div class="slides" aria-roledescription="bildspel" aria-label="Connectly i bilder">
+                <div class="slide-track" tabindex="0">
+                    <div class="slide"><img th:src="@{/images/slide-1.jpg}" alt="Kreatör som skrattar bredvid en discokula"></div>
+                    <div class="slide creator-slide"><div class="badge"><div class="badge-top"><b>Hej</b>jag heter</div><div class="badge-name">Alva</div><div class="badge-foot">Foto och resor</div></div></div>
+                    <div class="slide company-slide"><div class="badge company"><div class="badge-top"><b>Hej</b>vi heter</div><div class="badge-name">Kaffebaren</div><div class="badge-foot">Söker matkreatör</div></div></div>
+                </div>
+                <div class="slide-controls">
+                    <button type="button" data-step="-1" aria-label="Förra bilden">←</button>
+                    <button type="button" data-step="1" aria-label="Nästa bild">→</button>
+                </div>
+                <div class="badge mine"><div class="badge-top"><b>Hej</b>jag heter</div><div class="badge-name" th:text="${namn} ?: '…du?'">…du?</div></div>
+            </div>
+        </div>
+    </section>
 
-    <div sec:authorize="isAnonymous()">
-        <a class="btn" th:href="@{/oauth2/authorization/keycloak}">Kom igång</a>
-    </div>
+    <!-- Bandet: företagen kommer från databasen. Listan skrivs ut två gånger så att den rullar utan hopp -->
+    <section class="band" th:unless="${companies.isEmpty()}" aria-label="Företag på Connectly">
+        <div class="band-track">
+            <ul th:each="copy : ${#numbers.sequence(1, 2)}" th:attr="aria-hidden=${copy == 2} ? 'true' : null">
+                <li th:each="c : ${companies}">
+                    <a th:href="@{/p/{slug}(slug=${c.slug})}" th:attr="tabindex=${copy == 2} ? '-1' : null">
+                        <img th:if="${c.avatarUrl}" th:src="${c.avatarUrl}" alt=""><span th:text="${c.companyName}">Företag</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
 
-    <div class="card" sec:authorize="isAuthenticated()">
-        <p>Hej <strong th:text="${namn}">användare</strong>! Du är inloggad via Keycloak.</p>
-        <p>Dina roller:
-            <span class="tag" th:each="a : ${#authentication.authorities}"
-                  th:if="${#strings.startsWith(a.authority, 'ROLE_')}"
-                  th:text="${#strings.substringAfter(a.authority, 'ROLE_')}">ROLE</span>
-        </p>
-    </div>
+    <section class="inner steps">
+        <h2>Från hej till uppdrag</h2>
+        <ol>
+            <li><h3>Gör din namnlapp</h3><p>Berätta vem du är, vad du gör och var du finns. Det blir din egen sida att dela.</p></li>
+            <li><h3>Hitta något som passar</h3><p>På tavlan ser du ersättning, plats och sista dag innan du bestämmer dig.</p></li>
+            <li><h3>Ansök med egna ord</h3><p>Skriv varför just du passar. Företaget läser och svarar här på Connectly.</p></li>
+        </ol>
+    </section>
+
+    <section class="film">
+        <div class="inner film-grid">
+            <div><h2>Se hur det är att vara med</h2><p>Möt kreatörerna och företagen, och få en känsla för våra event.</p></div>
+            <video controls muted playsinline preload="metadata" th:poster="@{/images/slide-1.jpg}">
+                <source th:src="@{/videos/connectly.mp4}" type="video/mp4">
+            </video>
+        </div>
+    </section>
+
+    <section class="sides">
+        <div class="side creator"><h2>Du skapar</h2><p>Visa din nisch och ditt Instagram, och följ dina ansökningar på ett ställe.</p><a class="btn" th:href="@{/opportunities}">Hitta uppdrag</a></div>
+        <div class="side company"><h2>Ni söker någon som skapar</h2><p>Lägg upp ett uppdrag och läs vilka människorna är innan ni väljer.</p><a class="btn" th:href="@{/opportunities/mine}">Lägg upp uppdrag</a></div>
+    </section>
 </main>
+<footer th:replace="~{layout :: footer}"></footer>
+<script th:src="@{/js/slides.js}" defer></script>
 </body>
 </html>

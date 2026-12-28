@@ -1,0 +1,26 @@
+/* Samma färger och typsnitt som i app.css */
+@font-face { font-family:"Familjen Grotesk"; src:url("fonts/familjen-grotesk.woff2") format("woff2"); font-weight:400 700; }
+:root {
+    --pf-v5-global--primary-color--100:#d3237a;
+    --pf-v5-global--primary-color--200:#a81860;
+    --pf-v5-global--link--Color:#a81860;
+    --pf-v5-global--link--Color--hover:#12213d;
+    --pf-v5-global--FontFamily--text:"Familjen Grotesk", system-ui, sans-serif;
+    --pf-v5-global--FontFamily--heading:"Familjen Grotesk", system-ui, sans-serif;
+}
+.login-pf body, body { background:#ffe6f0; color:#12213d; font-family:"Familjen Grotesk", system-ui, sans-serif; }
+#kc-header-wrapper { font-size:0; height:78px; background:url("../img/connectly-logo.png") center / contain no-repeat; }
+.pf-v5-c-login__main { border:0; border-top:10px solid #d3237a; border-radius:18px; overflow:hidden; box-shadow:0 16px 36px rgba(18,33,61,.14); }
+.pf-v5-c-login__main-header { border-top:0; }
+#kc-page-title { font-size:34px; font-weight:700; letter-spacing:-0.03em; }
+.pf-v5-c-button { border-radius:10px; font-weight:600; }
+.pf-v5-c-button.pf-m-primary { background:#12213d; padding-block:12px; }
+.pf-v5-c-button.pf-m-primary:hover { background:#d3237a; }
+.pf-v5-c-form-control { border-radius:10px; overflow:hidden; }
+.pf-v5-c-form-control { border:1px solid #8b93a8; }
+.pf-v5-c-form-control::before, .pf-v5-c-form-control::after { border:0; }
+.pf-v5-c-form-control:focus-within { border-color:#35509a; box-shadow:0 0 0 2px #35509a; }
+.pf-v5-c-form-control > :focus { outline:0; }
+.pf-v5-c-button.pf-m-control { margin-left:6px; border:1px solid #8b93a8; }
+.pf-v5-c-button.pf-m-control::after, .pf-v5-c-button.pf-m-secondary::after { border-radius:10px; }
+.pf-v5-c-button.pf-m-control::after { border:0; }

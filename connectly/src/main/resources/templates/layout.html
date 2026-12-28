@@ -8,18 +8,31 @@
 </head>
 <body>
 <header th:fragment="header">
-    <a class="logo" th:href="@{/}">connectly<span>.</span></a>
+    <a class="logo" th:href="@{/}"><img th:src="@{/images/connectly-logo.png}" alt="Connectly" width="129" height="48"></a>
     <nav>
-        <a class="btn ghost" th:href="@{/opportunities}">Uppdrag</a>
-        <a sec:authorize="hasRole('COMPANY')" class="btn ghost" th:href="@{/opportunities/mine}">Mina uppdrag</a>
-        <a sec:authorize="hasRole('CREATOR')" class="btn ghost" th:href="@{/applications/mine}">Mina ansökningar</a>
-        <a sec:authorize="isAuthenticated()" class="btn ghost" th:href="@{/profile/me}">Min profil</a>
-        <a sec:authorize="hasRole('ADMIN')" class="btn ghost" th:href="@{/admin}">Admin</a>
+        <!-- Undermenyn visas när man håller musen över Uppdrag eller går dit med Tab -->
+        <div class="menu">
+            <a class="menu-top" th:href="@{/opportunities}">Uppdrag</a>
+            <div class="submenu">
+                <a th:href="@{/opportunities}">Alla uppdrag</a>
+                <a sec:authorize="hasRole('CREATOR')" th:href="@{/applications/mine}">Mina ansökningar</a>
+                <a sec:authorize="hasRole('COMPANY')" th:href="@{/opportunities/mine}">Mina uppdrag</a>
+                <a sec:authorize="hasRole('COMPANY')" th:href="@{/opportunities/new}">Nytt uppdrag</a>
+                <a sec:authorize="isAnonymous()" th:href="@{/opportunities/new}">Lägg upp uppdrag</a>
+            </div>
+        </div>
+        <a sec:authorize="isAuthenticated()" th:href="@{/profile/me}">Min profil</a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}">Admin</a>
         <a sec:authorize="isAnonymous()" class="btn" th:href="@{/oauth2/authorization/keycloak}">Logga in</a>
-        <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" style="margin:0">
-            <button class="btn" type="submit">Logga ut</button>
+        <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+            <button class="btn ghost" type="submit">Logga ut</button>
         </form>
     </nav>
 </header>
+
+<footer th:fragment="footer">
+    <p><strong>connectly.</strong> Där kreatörer och företag säger hej.</p>
+    <p><a th:href="@{/opportunities}">Uppdrag</a></p>
+</footer>
 </body>
 </html>
