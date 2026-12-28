@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Ansökningar')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+    <!--/*@thymesVar id="opportunity" type="se.connectly.opportunity.Opportunity"*/-->
+    <!--/*@thymesVar id="applications" type="java.util.List<se.connectly.opportunity.application.OpportunityApplication>"*/-->
+    <!--/*@thymesVar id="creators" type="java.util.Map<java.util.UUID, se.connectly.profile.Profile>"*/-->
+    <p><a th:href="@{/opportunities/mine}">Till mina uppdrag</a></p>
+
+    <h1>Ansökningar</h1>
+    <p class="lead" th:text="${opportunity.title}">Uppdragets titel</p>
+
+    <p th:if="${applications.isEmpty()}">Ingen har ansökt än.</p>
+
+    <!-- En ruta för varje ansökan. Kreatören slås upp i kartan med hjälp av id:t -->
+    <div class="card" th:each="a : ${applications}" th:with="creator=${creators.get(a.creatorProfileId)}">
+        <h2><a th:href="@{/p/{slug}(slug=${creator.slug})}" th:text="${creator.displayName}">Kreatör</a></h2>
+        <p th:switch="${a.status.name()}">
+            <span class="tag" th:case="'PENDING'">Väntar på svar</span>
+            <span class="tag" th:case="'ACCEPTED'">Accepterad</span>
+            <span class="tag" th:case="'REJECTED'">Nekad</span>
+        </p>
+        <p style="white-space:pre-line" th:text="${a.message}">Meddelande</p>
+
+        <!-- Knapparna visas bara tills företaget har svarat -->
+        <div style="display:flex; gap:12px" th:if="${a.status.name() == 'PENDING'}">
+            <form th:action="@{/opportunities/{id}/applications/{aid}/accept(id=${opportunity.id}, aid=${a.id})}" method="post">
+                <button class="btn" type="submit">Acceptera</button>
+            </form>
+            <form th:action="@{/opportunities/{id}/applications/{aid}/reject(id=${opportunity.id}, aid=${a.id})}" method="post">
+                <button class="btn ghost" type="submit">Neka</button>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

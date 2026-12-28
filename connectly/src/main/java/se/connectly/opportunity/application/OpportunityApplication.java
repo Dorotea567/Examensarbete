@@ -61,4 +61,20 @@ public class OpportunityApplication {
     public ApplicationStatus getStatus() {
         return status;
     }
+
+    public void accept() {
+        requirePending();
+        status = ApplicationStatus.ACCEPTED;
+    }
+
+    public void reject(){
+        requirePending();
+        status = ApplicationStatus.REJECTED;
+    }
+    
+    private void requirePending() {
+        if (status != ApplicationStatus.PENDING) {
+            throw new IllegalStateException("Ansökan är redan besvarad");
+        }
+    }
 }

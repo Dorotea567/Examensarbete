@@ -16,6 +16,7 @@
         <h2 th:text="${o.title}">Titel</h2>
         <p><span class="tag" th:text="${o.status.name() == 'OPEN'} ? 'Öppet' : 'Stängt'">Öppet</span></p>
         <p th:text="${o.description}">Beskrivning</p>
+        <p><a class="btn ghost" th:href="@{/opportunities/{id}/applications(id=${o.id})}">Visa ansökningar</a></p>
         <p th:if="${o.location}">Plats: <span th:text="${o.location}">Stockholm</span></p>
         <p th:if="${o.compensation}">Ersättning: <span th:text="${o.compensation}">5 000 kr</span></p>
         <p th:if="${o.deadline}">Sök senast: <span th:text="${o.deadline}">2027-01-31</span></p>
