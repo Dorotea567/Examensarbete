@@ -1,0 +1,36 @@
+// Visar namnlappen medan man redigerar: varje [data-show="fält"] följer fältet med samma namn.
+const form = document.querySelector('.profile-form');
+const fields = [...form.querySelectorAll('input:not([type=hidden]), textarea')];
+const meter = document.querySelector('.meter span');
+const meterText = document.querySelector('.meter-text');
+
+function refresh() {
+    document.querySelectorAll('[data-show]').forEach(target => {
+        const value = form.elements[target.dataset.show].value.trim();
+        if (target.tagName === 'IMG') {
+            const ok = value.startsWith('https://');
+            if (ok && target.src !== value) target.src = value;
+            if (!ok) target.hidden = true;
+            return;
+        }
+        const text = value || target.dataset.empty;
+        if (target.textContent !== text) {
+            target.textContent = text;
+            target.classList.remove('pop');
+            void target.offsetWidth;
+            target.classList.add('pop');
+        }
+    });
+    const filled = fields.filter(field => field.value.trim()).length;
+    const percent = Math.round(filled / fields.length * 100);
+    meter.style.width = `${percent}%`;
+    meterText.textContent = percent === 100 ? 'Allt är ifyllt. Snyggt!' : `${percent} % ifyllt`;
+}
+
+// Bilden visas först när den har laddats, så att en trasig länk inte syns
+const photo = document.querySelector('.badge-photo');
+photo.addEventListener('load', () => photo.hidden = false);
+photo.addEventListener('error', () => photo.hidden = true);
+
+form.addEventListener('input', refresh);
+refresh();

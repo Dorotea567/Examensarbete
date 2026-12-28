@@ -100,11 +100,12 @@ nav form > .btn, .card div form > .btn { margin:0; }
 /* STARTSIDAN */
 .hero { background:var(--pink); overflow:hidden; }
 .hero .lead { color:var(--ink); }
+.hero-grid .lead { max-width:460px; }
 .hero-grid { display:grid; grid-template-columns:1.05fr 1fr; gap:40px; align-items:center; min-height:600px; padding-top:56px; padding-bottom:56px; }
 .hero h1 { font-size:clamp(44px, 6.4vw, 84px); line-height:.95; }
 .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
 /* Bildspelet som ett Instagram-inlägg. scroll-snap gör att man kan svepa och att bilden stannar rätt */
-.slides { position:relative; width:100%; max-width:460px; margin:0 auto; }
+.slides { position:relative; width:100%; max-width:400px; margin:0 0 0 auto; }
 .post { background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 18px 40px rgba(18,33,61,.14); }
 .post-top { display:flex; align-items:center; gap:10px; margin:0; padding:12px 16px; font-weight:600; }
 .post-top a { text-decoration:none; }
@@ -128,9 +129,33 @@ nav form > .btn, .card div form > .btn { margin:0; }
 .slide-dots i { width:8px; height:8px; border-radius:50%; background:#cdc6d6; transition:background .2s, transform .2s; }
 .slide-dots i.on { background:var(--creator); transform:scale(1.25); }
 .slide-caption { margin:0; padding:8px 18px 18px; min-height:53px; text-align:center; }
-.mine { position:absolute; left:-120px; bottom:-14px; width:200px; transform:rotate(-6deg); transition:transform .25s; }
-.mine:hover { transform:rotate(0) scale(1.04); }
-.mine .badge-name { font-size:38px; padding:14px 10px 16px; }
+/* Namnlappen i sitt band. Hänger från överkanten; lanyard.js svänger den */
+.lanyard { position:absolute; z-index:2; right:calc(100% + 4px); top:-90px; width:210px; transform-origin:50% 0; touch-action:pan-y; }
+.strap { width:22px; height:370px; margin:0 auto -4px; background:repeating-linear-gradient(-45deg, var(--creator) 0 16px, #ff8cc6 16px 24px); border-radius:0 0 4px 4px; }
+.mine { width:210px; cursor:grab; user-select:none; }
+.mine:active { cursor:grabbing; }
+.mine .badge-name { font-size:42px; padding:18px 10px 22px; }
+.mine, .mine .badge-top { transition:background-color .3s, border-color .3s; }
+/* Namnet skrivs fram från vänster till höger */
+.write { animation:write .9s ease-out both; }
+@keyframes write { from { clip-path:inset(-10% 100% -10% 0); } to { clip-path:inset(-10% -10% -10% 0); } }
+/* Discoljus: ljusprickar som sakta snurrar bakom innehållet */
+.hero { position:relative; }
+.hero > .inner { position:relative; }
+.disco { position:absolute; left:50%; top:50%; width:max(150vw, 1500px); aspect-ratio:1; translate:-50% -50%; pointer-events:none; opacity:.65;
+    background:
+        radial-gradient(ellipse 20px 13px at 50% 50%, #fff 60%, transparent 100%) 0 0 / 170px 150px,
+        radial-gradient(ellipse 13px 9px at 50% 50%, #dccfff 60%, transparent 100%) 60px 85px / 210px 190px,
+        radial-gradient(ellipse 9px 7px at 50% 50%, #ffb3d5 60%, transparent 100%) 120px 30px / 260px 230px;
+    animation:disco 120s linear infinite; }
+@keyframes disco { to { rotate:360deg; } }
+/* Delar som glider in när man scrollar. Webbläsare utan stöd visar dem direkt */
+@supports (animation-timeline:view()) {
+    @media (prefers-reduced-motion:no-preference) {
+        .steps li, .film video, .side > * { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% entry 90%; }
+    }
+}
+@keyframes rise { from { opacity:0; transform:translateY(50px); } to { opacity:1; transform:none; } }
 /* Bandet med företag */
 .band { overflow:hidden; border-bottom:1px solid var(--line); padding:20px 0; }
 .band-track { display:flex; width:max-content; animation:band 40s linear infinite; }
@@ -139,7 +164,7 @@ nav form > .btn, .card div form > .btn { margin:0; }
 .band a { display:flex; align-items:center; gap:10px; padding:4px 32px; font-size:22px; font-weight:600; text-decoration:none; white-space:nowrap; }
 .band img { width:34px; height:34px; border-radius:8px; object-fit:cover; }
 @keyframes band { to { transform:translateX(-50%); } }
-@media (prefers-reduced-motion:reduce) { .band-track { animation:none; } .band { overflow-x:auto; } .mine { transition:none; } }
+@media (prefers-reduced-motion:reduce) { .band-track, .disco, .write, .rise { animation:none; } .band { overflow-x:auto; } }
 /* Filmen */
 .film { background:var(--lavender); padding:72px 0; }
 .film-grid { display:grid; grid-template-columns:1fr 1.7fr; gap:48px; align-items:center; }
@@ -165,14 +190,56 @@ nav form > .btn, .card div form > .btn { margin:0; }
 .from { margin:0 0 6px; color:var(--company); font-weight:600; }
 .pay { flex:none; margin:0; font-family:var(--hand); font-size:34px; line-height:1.1; color:var(--creator); }
 /* PROFILEN */
-.profile-grid { display:grid; grid-template-columns:auto 1fr auto; gap:56px; align-items:center; padding-top:72px; padding-bottom:72px; }
-.profile-grid .badge { transform:rotate(-4deg); width:320px; }
-.photo { width:260px; height:320px; object-fit:cover; border-radius:14px; }
+.profile-grid { display:grid; grid-template-columns:370px minmax(0, 1fr); gap:72px; align-items:center; min-height:600px; padding-top:72px; padding-bottom:72px; }
+.company-hero { background:#e3eaff; }
+main.wide:has(.profile-hero), .profile-hero { display:grid; }
+.profile-hero > .inner { width:100%; align-self:center; }
+.kind { margin:0 0 12px; font-weight:600; font-size:20px; color:var(--creator); }
+.company-hero .kind { color:var(--company); }
+.my-link { margin:18px 0 0; color:var(--muted); }
+.rise { animation:rise .7s ease-out both; }
+/* 3D-lappen. badge.js ändrar --rx, --ry (lutning) och --mx, --my (var ljuset träffar) */
+.badge-3d { position:relative; width:min(370px, 100%); perspective:1100px; margin:0 auto; text-align:center; }
+.badge-3d .badge { position:relative; width:100%; box-shadow:0 26px 50px rgba(18,33,61,.24); }
+.badge-3d > .badge, .badge-flip { transform:rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + var(--flip, 0deg))) rotate(-3deg); transition:transform .5s cubic-bezier(.2, .9, .3, 1.2); }
+.badge-3d.live > .badge, .badge-3d.live .badge-flip { transition-duration:.12s; }
+.badge-flip { display:grid; transform-style:preserve-3d; cursor:pointer; }
+.badge-flip > .badge { grid-area:1 / 1; backface-visibility:hidden; -webkit-backface-visibility:hidden; display:flex; flex-direction:column; }
+.badge-flip .back { transform:rotateY(180deg); }
+.badge-3d.flipped { --flip:180deg; }
+.badge-3d .badge-name { font-size:clamp(46px, 5vw, 66px); padding:34px 14px 18px; margin:auto 0; }
+.badge-photo { width:132px; height:132px; margin:22px auto 0; border-radius:50%; object-fit:cover; display:block; }
+.badge-photo[hidden] { display:none; }
+.badge-back-text { margin:auto 0; padding:24px; font-family:var(--hand); font-size:30px; line-height:1.15; }
+.badge-back-text p { margin:0 0 12px; overflow-wrap:anywhere; }
+.shine { position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .3s; background:radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.75), rgba(190,170,255,.32) 28%, rgba(255,140,200,.22) 48%, rgba(140,220,255,.2) 66%, transparent 82%); }
+.live .shine { opacity:1; }
+.flip-button { margin-top:26px; padding:8px 16px; border:0; background:none; color:var(--ink); font:inherit; font-weight:600; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+/* REDIGERA med förhandsvisning */
+.edit-grid { display:grid; grid-template-columns:minmax(0, 1fr) 460px; gap:64px; padding-top:56px; padding-bottom:80px; align-items:start; }
+.preview { position:sticky; top:24px; overflow:hidden; padding:64px 44px 36px; border-radius:24px; background:var(--pink); text-align:center; }
+.preview.company-hero { background:#e3eaff; }
+.preview > :not(.disco) { position:relative; }
+.preview .disco { width:1100px; }
+.meter-text { margin:40px auto 10px; font-weight:600; }
+.meter { height:12px; border-radius:99px; background:#fff; overflow:hidden; }
+.meter span { display:block; height:100%; width:0; border-radius:99px; background:var(--creator); transition:width .5s cubic-bezier(.2, .9, .3, 1.2); }
+.company-hero .meter span { background:var(--company); }
+.pop { animation:pop .25s; }
+@keyframes pop { 50% { scale:1.06; } }
+/* Konfetti när profilen är sparad */
+.confetti { position:fixed; z-index:50; top:-20px; width:11px; height:17px; pointer-events:none; animation:fall var(--t) cubic-bezier(.3, .2, .7, 1) var(--d) both; }
+@keyframes fall { to { transform:translate(var(--x), 110vh) rotate(var(--r)) rotateX(720deg); } }
 @media (max-width:860px) {
     .hero-grid, .profile-grid, .steps ol, .sides { grid-template-columns:minmax(0, 1fr); }
-    .hero-grid { min-height:0; }
+    .hero-grid, .profile-grid { min-height:0; }
+    .profile-grid { gap:28px; padding-top:44px; }
+    .edit-grid { grid-template-columns:minmax(0, 1fr); gap:28px; padding-top:28px; }
+    .preview { position:relative; top:0; order:-1; padding:40px 24px 28px; }
     .film-grid { grid-template-columns:minmax(0, 1fr); gap:20px; }
-    .mine { position:relative; left:0; bottom:0; margin:-6px auto 0; }
+    .slides { max-width:460px; margin:0 auto; }
+    .lanyard { position:relative; right:auto; top:0; margin:0 auto; }
+    .strap { height:64px; }
     .side, .side + .side { padding:44px 18px; }
     .job { flex-direction:column; gap:10px; }
 }

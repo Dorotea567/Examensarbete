@@ -3,12 +3,12 @@
 <head th:replace="~{layout :: head('Redigera profil')}"></head>
 <body>
 <header th:replace="~{layout :: header}"></header>
-<main>
+<main class="wide">
     <!--/*@thymesVar id="form" type="se.connectly.profile.ProfileForm"*/-->
+    <div class="inner edit-grid">
+    <div>
     <h1>Redigera profil</h1>
-
-    <!-- 1. FORMULÄRET: th:action = vart det skickas, th:object = vilket objekt fälten hör till -->
-    <form th:action="@{/profile/me/edit}" th:object="${form}" method="post">
+    <form th:action="@{/profile/me/edit}" th:object="${form}" method="post" class="profile-form">
 
         <!-- 2. ETT FÄLT = label + input + felrad. *{...} betyder "fältet i form" -->
         <label>Namn
@@ -17,7 +17,7 @@
         <p th:if="${#fields.hasErrors('displayName')}" th:errors="*{displayName}">Fel</p>
 
         <!-- Profilbild: en https-länk till en bild. Samma mönster som de andra fälten -->
-        <label>ProfilBild(länk)
+        <label>Profilbild (länk)
             <input th:field="*{avatarUrl}" placeholder="https://...">
         </label>
         <p th:if="${#fields.hasErrors('avatarUrl')}" th:errors="*{avatarUrl}">Fel</p>
@@ -47,6 +47,27 @@
         <button class="btn" type="submit">Spara</button>
         <a th:href="@{/profile/me}">Avbryt</a>
     </form>
+    </div>
+
+    <!-- Förhandsvisningen: js/preview.js fyller i lappen medan man skriver i formuläret -->
+    <aside class="preview" aria-label="Förhandsvisning">
+        <div class="disco" aria-hidden="true"></div>
+        <div class="badge-3d">
+            <div class="badge">
+                <div class="badge-top"><b>Hej</b>jag heter</div>
+                <img class="badge-photo" data-show="avatarUrl" alt="" hidden>
+                <div class="badge-name" data-show="displayName" data-empty="…?"></div>
+                <div class="badge-foot" data-show="location" data-empty="Connectly"></div>
+                <div class="shine"></div>
+            </div>
+        </div>
+        <p class="meter-text"></p>
+        <div class="meter"><span></span></div>
+    </aside>
+    </div>
 </main>
+<footer th:replace="~{layout :: footer}"></footer>
+<script th:src="@{/js/badge.js}" defer></script>
+<script th:src="@{/js/preview.js}" defer></script>
 </body>
 </html>

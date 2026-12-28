@@ -1,26 +1,26 @@
 <!DOCTYPE html>
-<html lang="sv" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{layout :: head(${profile.displayName + 's profil'})}"></head>
 <body>
 <header th:replace="~{layout :: header}"></header>
 <main class="wide">
-    <section class="hero">
+    <!--/*@thymesVar id="profile" type="se.connectly.profile.Profile"*/-->
+    <section class="hero profile-hero">
+        <div class="disco" aria-hidden="true"></div>
         <div class="inner profile-grid">
-            <div class="badge">
-                <div class="badge-top"><b>Hej</b>jag heter</div>
-                <div class="badge-name" th:text="${profile.displayName}">Namn</div>
-                <div class="badge-foot" th:if="${profile.location}" th:text="${profile.location}">Stad</div>
-            </div>
-            <div>
-                <h1 th:text="${profile.niche} ?: ${profile.displayName}">Nisch</h1>
+            <div th:replace="~{badge :: badge(${profile})}"></div>
+            <div class="rise">
+                <h1 th:text="${profile.niche} ?: ${profile.displayName}">Rubrik</h1>
                 <p class="lead" th:if="${profile.bio}" th:text="${profile.bio}">Bio</p>
-                <a class="btn" th:if="${profile.instagramHandle}" th:href="'https://instagram.com/' + ${profile.instagramHandle}"
-                   th:text="'@' + ${profile.instagramHandle}">@namn</a>
+                <p class="actions">
+                    <a class="btn" th:if="${profile.instagramHandle}" th:href="'https://instagram.com/' + ${profile.instagramHandle}"
+                       th:text="'@' + ${profile.instagramHandle}">@namn</a>
+                </p>
             </div>
-            <img class="photo" th:if="${profile.avatarUrl}" th:src="${profile.avatarUrl}" alt="Profilbild">
         </div>
     </section>
 </main>
 <footer th:replace="~{layout :: footer}"></footer>
+<script th:src="@{/js/badge.js}" defer></script>
 </body>
 </html>

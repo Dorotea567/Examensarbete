@@ -5,6 +5,7 @@
 <header th:replace="~{layout :: header}"></header>
 <main class="wide">
     <section class="hero">
+        <div class="disco" aria-hidden="true"></div>
         <div class="inner hero-grid">
             <div>
                 <h1>Säg hej till ditt nästa uppdrag.</h1>
@@ -33,7 +34,14 @@
                     <div class="slide-dots" aria-hidden="true"></div>
                     <p class="slide-caption" aria-live="polite"></p>
                 </div>
-                <div class="badge mine"><div class="badge-top"><b>Hej</b>jag heter</div><div class="badge-name" th:text="${namn} ?: '…du?'">…du?</div></div>
+                <!-- Namnlappen i sitt band. Den går att dra i, se js/lanyard.js -->
+                <div class="lanyard">
+                    <div class="strap"></div>
+                    <div class="badge mine">
+                        <div class="badge-top"><b>Hej</b><span class="mine-label">jag heter</span></div>
+                        <div class="badge-name write" th:attr="data-names=${namn} ? '' : 'Alva,Kaffebaren'" th:text="${namn} ?: '…du?'">…du?</div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -76,5 +84,6 @@
 </main>
 <footer th:replace="~{layout :: footer}"></footer>
 <script th:src="@{/js/slides.js}" defer></script>
+<script th:src="@{/js/lanyard.js}" defer></script>
 </body>
 </html>
