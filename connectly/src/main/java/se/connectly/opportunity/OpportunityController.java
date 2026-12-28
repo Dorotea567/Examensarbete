@@ -12,6 +12,9 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import se.connectly.opportunity.application.ApplicationForm;
+import se.connectly.opportunity.application.OpportunityApplication;
+import se.connectly.opportunity.application.OpportunityApplicationService;
 
 import java.util.List;
 import java.util.UUID;
@@ -20,9 +23,11 @@ import java.util.UUID;
 public class OpportunityController {
 
     private final OpportunityService service;
+    private final OpportunityApplicationService applicationService;
 
-    public OpportunityController(OpportunityService service) {
+    public OpportunityController(OpportunityService service, OpportunityApplicationService applicationService) {
         this.service = service;
+        this.applicationService = applicationService;
     }
 
     @GetMapping("/opportunities/new")
@@ -61,13 +66,47 @@ public class OpportunityController {
         return "opportunity/board";
     }
     @GetMapping("/opportunities/{id}")
-    String detail(@PathVariable UUID id, Model model) {
-        Opportunity opportunity = service.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    String detail(@PathVariable UUID id, @AuthenticationPrincipal OidcUser user, Model model) {
+        model.addAttribute("form", new ApplicationForm(null));
+        return showDetail(findOr404(id), user, model);
+    }
 
+    @PostMapping("/opportunities/{id}/apply")
+    @PreAuthorize("hasRole('CREATOR')")
+    String apply(@PathVariable UUID id, @AuthenticationPrincipal OidcUser user,
+                 @Valid @ModelAttribute("form") ApplicationForm form, BindingResult result, Model model) {
+        Opportunity opportunity = findOr404(id);
+
+        if (result.hasErrors()) {
+           return showDetail(opportunity, user, model);
+        }
+        try {
+            applicationService.apply(user.getSubject(), opportunity, form.message());
+        } catch (IllegalStateException e) {
+            return showDetail(opportunity, user, model);
+        }
+        return "redirect:/opportunities/" + id;
+    }
+
+    @GetMapping("/applications/mine")
+    @PreAuthorize("hasRole('CREATOR')")
+    String myApplications(@AuthenticationPrincipal OidcUser user, Model model) {
+        List<OpportunityApplication> applications = applicationService.findMine(user.getSubject());
+        model.addAttribute("applications", applications);
+        model.addAttribute("opportunities", service.findOpportunities(applications));
+        return "opportunity/my-applications";
+    }
+
+    private Opportunity findOr404(UUID id) {
+        return service.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    }
+
+    private String showDetail(Opportunity opportunity, OidcUser user, Model model) {
         model.addAttribute("opportunity", opportunity);
         model.addAttribute("company", service.findCompany(opportunity));
-
+        model.addAttribute("applied",
+                user != null && applicationService.hasApplied(user.getSubject(), opportunity));
         return "opportunity/detail";
     }
 
