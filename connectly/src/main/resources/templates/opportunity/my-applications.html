@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Mina ansökningar')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+    <!--/*@thymesVar id="applications" type="java.util.List<se.connectly.opportunity.OpportunityApplication>"*/-->
+    <!--/*@thymesVar id="opportunities" type="java.util.Map<java.util.UUID, se.connectly.opportunity.Opportunity>"*/-->
+    <h1>Mina ansökningar</h1>
+
+    <!-- Visas bara när listan är tom -->
+    <p th:if="${applications.isEmpty()}">Du har inte ansökt till något än.
+        <a th:href="@{/opportunities}">Hitta uppdrag</a>
+    </p>
+
+    <!-- En ruta för varje ansökan. Uppdraget slås upp i kartan med hjälp av id:t -->
+    <div class="card" th:each="a : ${applications}" th:with="opportunity=${opportunities.get(a.opportunityId)}">
+        <h2><a th:href="@{/opportunities/{id}(id=${a.opportunityId})}" th:text="${opportunity.title}">Titel</a></h2>
+        <p th:switch="${a.status.name()}">
+            <span class="tag" th:case="'PENDING'">Väntar på svar</span>
+            <span class="tag" th:case="'ACCEPTED'">Accepterad</span>
+            <span class="tag" th:case="'REJECTED'">Nekad</span>
+        </p>
+        <p style="white-space:pre-line" th:text="${a.message}">Meddelande</p>
+    </div>
+</main>
+</body>
+</html>

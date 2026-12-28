@@ -12,6 +12,7 @@
     <nav>
         <a class="btn ghost" th:href="@{/opportunities}">Uppdrag</a>
         <a sec:authorize="hasRole('COMPANY')" class="btn ghost" th:href="@{/opportunities/mine}">Mina uppdrag</a>
+        <a sec:authorize="hasRole('CREATOR')" class="btn ghost" th:href="@{/applications/mine}">Mina ansökningar</a>
         <a sec:authorize="isAuthenticated()" class="btn ghost" th:href="@{/profile/me}">Min profil</a>
         <a sec:authorize="hasRole('ADMIN')" class="btn ghost" th:href="@{/admin}">Admin</a>
         <a sec:authorize="isAnonymous()" class="btn" th:href="@{/oauth2/authorization/keycloak}">Logga in</a>

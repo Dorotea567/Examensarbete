@@ -2,6 +2,7 @@ package se.connectly.opportunity;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import se.connectly.opportunity.application.OpportunityApplication;
 import se.connectly.profile.Profile;
 import se.connectly.profile.ProfileService;
 
@@ -78,6 +79,19 @@ public class OpportunityService {
     @Transactional(readOnly = true)
     public Profile findCompany(Opportunity opportunity) {
         return findCompanies(List.of(opportunity)).get(opportunity.getCompanyProfileId());
+    }
+
+    @Transactional(readOnly = true)
+    public Map<UUID, Opportunity> findOpportunities(List<OpportunityApplication> applications) {
+        List<UUID> ids = applications.stream()
+                .map(OpportunityApplication::getOpportunityId)
+                .toList();
+
+        Map<UUID, Opportunity> result = new HashMap<>();
+        for (Opportunity opportunity : opportunities.findAllById(ids)) {
+            result.put(opportunity.getId(), opportunity);
+        }
+        return result;
     }
 
 }

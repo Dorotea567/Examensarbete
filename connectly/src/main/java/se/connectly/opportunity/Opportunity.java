@@ -89,4 +89,8 @@ public class Opportunity {
     public boolean isExpired() {
         return deadline != null && deadline.isBefore(LocalDate.now());
     }
+
+    public boolean isOpen() {
+        return status == OpportunityStatus.OPEN && !isExpired();
+    }
 }
