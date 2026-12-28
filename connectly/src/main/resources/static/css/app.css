@@ -103,21 +103,34 @@ nav form > .btn, .card div form > .btn { margin:0; }
 .hero-grid { display:grid; grid-template-columns:1.05fr 1fr; gap:40px; align-items:center; min-height:600px; padding-top:56px; padding-bottom:56px; }
 .hero h1 { font-size:clamp(44px, 6.4vw, 84px); line-height:.95; }
 .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
-/* Bildspelet: webbläsarens egen scroll-snap, så man kan svepa på mobilen */
-.slides { position:relative; }
-.slide-track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:22px; }
+/* Bildspelet som ett Instagram-inlägg. scroll-snap gör att man kan svepa och att bilden stannar rätt */
+.slides { position:relative; width:100%; max-width:460px; margin:0 auto; }
+.post { background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 18px 40px rgba(18,33,61,.14); }
+.post-top { display:flex; align-items:center; gap:10px; margin:0; padding:12px 16px; font-weight:600; }
+.post-top a { text-decoration:none; }
+.post-top img { width:38px; height:38px; padding:3px; border-radius:50%; border:2px solid var(--creator); object-fit:cover; object-position:left; }
+.slide-window { position:relative; }
+.slide-track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
 .slide-track::-webkit-scrollbar { display:none; }
-.slide { flex:0 0 100%; height:460px; scroll-snap-align:start; display:grid; place-items:center; }
-.slide img { width:100%; height:100%; object-fit:cover; object-position:70% 50%; }
+.slide { flex:0 0 100%; margin:0; aspect-ratio:1; scroll-snap-align:start; scroll-snap-stop:always; display:grid; place-items:center; overflow:hidden; }
+.slide img { width:100%; height:100%; object-fit:cover; object-position:72% 50%; }
 .slide .badge { transform:rotate(4deg); }
+.slide figcaption { display:none; }            /* texten visas under bilden i stället, av slides.js */
 .creator-slide { background:#ffc4dc; }
 .company-slide { background:var(--lavender); }
-.slide-controls { position:absolute; right:16px; bottom:16px; display:flex; gap:8px; }
-.slide-controls button { width:46px; height:46px; border:0; border-radius:50%; background:#fff; color:var(--ink); font:inherit; font-size:20px; cursor:pointer; }
-.slide-controls button:hover { background:var(--creator); color:#fff; }
-.mine { position:absolute; left:-46px; bottom:-34px; width:230px; transform:rotate(-6deg); transition:transform .25s; }
+.slide-count { position:absolute; top:14px; right:14px; padding:3px 11px; border-radius:99px; background:rgba(18,33,61,.75); color:#fff; font-size:14px; }
+.slide-window button { position:absolute; top:50%; translate:0 -50%; width:44px; height:44px; padding:0 0 4px; border:0; border-radius:50%; background:rgba(255,255,255,.92); color:var(--ink); font:inherit; font-size:28px; line-height:1; cursor:pointer; }
+.slide-window button:hover { background:var(--creator); color:#fff; }
+.slide-window button[hidden] { display:none; }
+.slide-prev { left:12px; }
+.slide-next { right:12px; }
+.slide-dots { display:flex; justify-content:center; gap:6px; padding:14px 0 0; }
+.slide-dots i { width:8px; height:8px; border-radius:50%; background:#cdc6d6; transition:background .2s, transform .2s; }
+.slide-dots i.on { background:var(--creator); transform:scale(1.25); }
+.slide-caption { margin:0; padding:8px 18px 18px; min-height:53px; text-align:center; }
+.mine { position:absolute; left:-120px; bottom:-14px; width:200px; transform:rotate(-6deg); transition:transform .25s; }
 .mine:hover { transform:rotate(0) scale(1.04); }
-.mine .badge-name { padding:18px 12px 20px; }
+.mine .badge-name { font-size:38px; padding:14px 10px 16px; }
 /* Bandet med företag */
 .band { overflow:hidden; border-bottom:1px solid var(--line); padding:20px 0; }
 .band-track { display:flex; width:max-content; animation:band 40s linear infinite; }
@@ -159,9 +172,7 @@ nav form > .btn, .card div form > .btn { margin:0; }
     .hero-grid, .profile-grid, .steps ol, .sides { grid-template-columns:minmax(0, 1fr); }
     .hero-grid { min-height:0; }
     .film-grid { grid-template-columns:minmax(0, 1fr); gap:20px; }
-    .slide { height:340px; }
-    .mine { left:-6px; bottom:-26px; width:180px; }
-    .mine .badge-name { font-size:36px; padding:12px 8px 14px; }
+    .mine { position:relative; left:0; bottom:0; margin:-6px auto 0; }
     .side, .side + .side { padding:44px 18px; }
     .job { flex-direction:column; gap:10px; }
 }

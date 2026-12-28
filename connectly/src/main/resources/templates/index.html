@@ -15,16 +15,23 @@
                     <a class="btn ghost" th:href="@{/opportunities}">Se alla uppdrag</a>
                 </p>
             </div>
-            <!-- Bildspelet: en <div class="slide"> per bild. Pilarna sköts av js/slides.js -->
-            <div class="slides" aria-roledescription="bildspel" aria-label="Connectly i bilder">
-                <div class="slide-track" tabindex="0">
-                    <div class="slide"><img th:src="@{/images/slide-1.jpg}" alt="Kreatör som skrattar bredvid en discokula"></div>
-                    <div class="slide creator-slide"><div class="badge"><div class="badge-top"><b>Hej</b>jag heter</div><div class="badge-name">Alva</div><div class="badge-foot">Foto och resor</div></div></div>
-                    <div class="slide company-slide"><div class="badge company"><div class="badge-top"><b>Hej</b>vi heter</div><div class="badge-name">Kaffebaren</div><div class="badge-foot">Söker matkreatör</div></div></div>
-                </div>
-                <div class="slide-controls">
-                    <button type="button" data-step="-1" aria-label="Förra bilden">←</button>
-                    <button type="button" data-step="1" aria-label="Nästa bild">→</button>
+            <!-- Bildspelet ser ut som ett Instagram-inlägg. Lägg till en bild = lägg till en <figure class="slide">.
+                 Prickarna, räknaren och pilarna sköts av js/slides.js -->
+            <div class="slides" role="group" aria-roledescription="bildspel" aria-label="Connectly i bilder">
+                <div class="post">
+                    <p class="post-top"><img th:src="@{/images/connectly-logo.png}" alt=""><a href="https://www.instagram.com/connectly.se/">connectly.se</a></p>
+                    <div class="slide-window">
+                        <div class="slide-track" tabindex="0">
+                            <figure class="slide"><img th:src="@{/images/slide-1.jpg}" alt="Kreatör som skrattar bredvid en discokula"><figcaption>Här får du vara dig själv.</figcaption></figure>
+                            <figure class="slide creator-slide"><div class="badge"><div class="badge-top"><b>Hej</b>jag heter</div><div class="badge-name">Alva</div><div class="badge-foot">Foto och resor</div></div><figcaption>Kreatörer visar vilka de är.</figcaption></figure>
+                            <figure class="slide company-slide"><div class="badge company"><div class="badge-top"><b>Hej</b>vi heter</div><div class="badge-name">Kaffebaren</div><div class="badge-foot">Söker matkreatör</div></div><figcaption>Företag berättar vad de söker.</figcaption></figure>
+                        </div>
+                        <span class="slide-count" aria-hidden="true"></span>
+                        <button type="button" class="slide-prev" aria-label="Förra bilden">‹</button>
+                        <button type="button" class="slide-next" aria-label="Nästa bild">›</button>
+                    </div>
+                    <div class="slide-dots" aria-hidden="true"></div>
+                    <p class="slide-caption" aria-live="polite"></p>
                 </div>
                 <div class="badge mine"><div class="badge-top"><b>Hej</b>jag heter</div><div class="badge-name" th:text="${namn} ?: '…du?'">…du?</div></div>
             </div>
