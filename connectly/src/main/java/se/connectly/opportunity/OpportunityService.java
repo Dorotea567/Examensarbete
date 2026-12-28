@@ -93,5 +93,14 @@ public class OpportunityService {
         }
         return result;
     }
+    @Transactional
+    public void requireOwner(String keycloakId, Opportunity opportunity) {
+        Profile profile= profileService.getOrCreateMyProfile(keycloakId);
+
+        if (!opportunity.getCompanyProfileId().equals(profile.getId())) {
+            throw new AccessDeniedException("Det här är inte ditt uppdrag");
+        }
+    }
+
 
 }
