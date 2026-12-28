@@ -10,6 +10,7 @@
 <header th:fragment="header">
     <a class="logo" th:href="@{/}">connectly<span>.</span></a>
     <nav>
+        <a class="btn ghost" th:href="@{/opportunities}">Uppdrag</a>
         <a sec:authorize="hasRole('COMPANY')" class="btn ghost" th:href="@{/opportunities/mine}">Mina uppdrag</a>
         <a sec:authorize="isAuthenticated()" class="btn ghost" th:href="@{/profile/me}">Min profil</a>
         <a sec:authorize="hasRole('ADMIN')" class="btn ghost" th:href="@{/admin}">Admin</a>

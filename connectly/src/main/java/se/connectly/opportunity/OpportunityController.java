@@ -2,6 +2,7 @@ package se.connectly.opportunity;
 
 import jakarta.validation.Valid;
 import org.springframework.beans.propertyeditors.StringTrimmerEditor;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
@@ -9,10 +10,11 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.WebDataBinder;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.InitBinder;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
+import java.util.UUID;
 
 @Controller
 public class OpportunityController {
@@ -48,6 +50,25 @@ public class OpportunityController {
     String mine(@AuthenticationPrincipal OidcUser user, Model model) {
         model.addAttribute("opportunities", service.findMine(user.getSubject()));
         return "opportunity/mine";
+    }
+
+    @GetMapping("/opportunities")
+    String board(Model model){
+        List<Opportunity> open = service.findOpen();
+        model.addAttribute("opportunities", open);
+        model.addAttribute("companies", service.findCompanies(open));
+
+        return "opportunity/board";
+    }
+    @GetMapping("/opportunities/{id}")
+    String detail(@PathVariable UUID id, Model model) {
+        Opportunity opportunity = service.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        model.addAttribute("opportunity", opportunity);
+        model.addAttribute("company", service.findCompany(opportunity));
+
+        return "opportunity/detail";
     }
 
     @InitBinder

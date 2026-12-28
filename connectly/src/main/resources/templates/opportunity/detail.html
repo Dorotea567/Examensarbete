@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${opportunity.title})}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+    <!--/*@thymesVar id="opportunity" type="se.connectly.opportunity.Opportunity"*/-->
+    <!--/*@thymesVar id="company" type="se.connectly.profile.Profile"*/-->
+    <p><a th:href="@{/opportunities}">Till alla uppdrag</a></p>
+
+    <h1 th:text="${opportunity.title}">Titel</h1>
+    <p>Av <a th:href="@{/p/{slug}(slug=${company.slug})}" th:text="${company.headline}">Företaget</a></p>
+
+    <!-- Visas bara när uppdraget är stängt -->
+    <p th:if="${opportunity.status.name() == 'CLOSED'}"><strong>Uppdraget är stängt.</strong></p>
+
+    <p style="white-space:pre-line" th:text="${opportunity.description}">Beskrivning</p>
+
+    <div class="card">
+        <p th:if="${opportunity.location}">Plats: <span th:text="${opportunity.location}">Stockholm</span></p>
+        <p th:if="${opportunity.compensation}">Ersättning: <span th:text="${opportunity.compensation}">5 000 kr</span></p>
+        <p th:if="${opportunity.deadline}">Sök senast: <span th:text="${opportunity.deadline}">2027-01-31</span></p>
+        <p>Publicerat: <span th:text="${#temporals.format(opportunity.createdAt.atZone(T(java.time.ZoneId).of('Europe/Stockholm')), 'yyyy-MM-dd')}">2026-12-28</span></p>
+    </div>
+</main>
+</body>
+</html>

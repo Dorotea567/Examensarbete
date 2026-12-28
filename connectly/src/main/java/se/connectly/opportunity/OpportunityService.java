@@ -8,7 +8,7 @@ import se.connectly.profile.ProfileService;
 
 import org.springframework.security.access.AccessDeniedException;
 
-import java.util.List;
+import java.util.*;
 
 @Service
 public class OpportunityService {
@@ -42,10 +42,42 @@ public class OpportunityService {
         return opportunities.save(opportunity);
     }
 
+    @Transactional(readOnly = true)
+    public List<Opportunity> findOpen() {
+        return opportunities.findByStatusOrderByCreatedAtDesc(OpportunityStatus.OPEN).stream()
+                .filter(opportunity -> !opportunity.isExpired())
+                .toList();
+    }
+
+
     @Transactional
     public List<Opportunity> findMine(String keycloakId) {
         Profile profile = profileService.getOrCreateMyProfile(keycloakId);
         return opportunities.findByCompanyProfileIdOrderByCreatedAtDesc(profile.getId());
+    }
+
+    @Transactional(readOnly = true)
+    public Map<UUID, Profile> findCompanies(List<Opportunity> list) {
+        List<UUID> ids = list.stream()
+                .map(Opportunity::getCompanyProfileId)
+                .distinct()
+                .toList();
+
+        Map<UUID, Profile> companies = new HashMap<>();
+        for (Profile company : profileService.findByIds(ids)) {
+            companies.put(company.getId(), company);
+        }
+        return companies;
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<Opportunity> findById(UUID id) {
+        return opportunities.findById(id);
+    }
+
+    @Transactional(readOnly = true)
+    public Profile findCompany(Opportunity opportunity) {
+        return findCompanies(List.of(opportunity)).get(opportunity.getCompanyProfileId());
     }
 
 }
