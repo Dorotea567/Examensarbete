@@ -85,4 +85,8 @@ public class Opportunity {
     public String getTitle() {
         return title;
     }
+
+    public boolean isExpired() {
+        return deadline != null && deadline.isBefore(LocalDate.now());
+    }
 }

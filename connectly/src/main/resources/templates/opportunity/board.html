@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Uppdrag')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+    <!--/*@thymesVar id="opportunities" type="java.util.List<se.connectly.opportunity.Opportunity>"*/-->
+    <!--/*@thymesVar id="companies" type="java.util.Map<java.util.UUID, se.connectly.profile.Profile>"*/-->
+    <h1>Uppdrag</h1>
+    <p class="lead">Här hittar du uppdrag från företag som söker kreatörer.</p>
+
+    <!-- Visas bara när listan är tom -->
+    <p th:if="${opportunities.isEmpty()}">Det finns inga öppna uppdrag just nu. Kom tillbaka snart!</p>
+
+    <!-- En ruta för varje öppet uppdrag -->
+    <div class="card" th:each="o : ${opportunities}" th:with="company=${companies.get(o.companyProfileId)}">
+        <h2><a th:href="@{/opportunities/{id}(id=${o.id})}" th:text="${o.title}">Titel</a></h2>
+        <p>Av <a th:href="@{/p/{slug}(slug=${company.slug})}" th:text="${company.headline}">Företaget</a></p>
+        <p th:text="${#strings.abbreviate(o.description, 200)}">Beskrivning</p>
+        <span class="tag" th:if="${o.location}" th:text="${o.location}">Stockholm</span>
+        <span class="tag" th:if="${o.compensation}" th:text="${o.compensation}">5 000 kr</span>
+        <span class="tag" th:if="${o.deadline}" th:text="'Sök senast ' + ${o.deadline}">Sök senast 2027-01-31</span>
+    </div>
+</main>
+</body>
+</html>

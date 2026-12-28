@@ -6,7 +6,11 @@ import org.springframework.transaction.annotation.Transactional;
 import se.connectly.user.AppUser;
 import se.connectly.user.Role;
 import se.connectly.user.UserService;
+
+import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 
 @Service
@@ -50,6 +54,11 @@ public class ProfileService {
                 form.avatarUrl(),
                 companyName,
                 website);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Profile> findByIds(Collection<UUID> ids) {
+        return profiles.findAllById(ids);
     }
 
     private Profile createProfile(AppUser user){
