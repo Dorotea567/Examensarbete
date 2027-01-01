@@ -3,6 +3,7 @@
   "enabled": true,
   "sslRequired": "none",
   "displayName": "Connectly",
+  "loginTheme": "connectly",
   "registrationAllowed": true,
   "registrationEmailAsUsername": false,
   "loginWithEmailAllowed": true,

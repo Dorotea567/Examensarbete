@@ -43,7 +43,7 @@ public class SecurityConfig {
         http
             .authorizeHttpRequests(auth -> auth
                     .requestMatchers("/opportunities/new", "/opportunities/mine").authenticated()
-                    .requestMatchers("/", "/css/**", "/images/**", "/error", "/p/**", "/opportunities", "/opportunities/*").permitAll()
+                    .requestMatchers("/", "/css/**", "/images/**", "/videos/**", "/js/**", "/error", "/p/**", "/opportunities", "/opportunities/*").permitAll()
                 .requestMatchers("/actuator/health/**", "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated())

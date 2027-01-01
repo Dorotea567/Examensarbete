@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Namnlappen som används på alla profilsidor. p = en Profile.
+     Företag får blå lapp (klassen company), kreatörer rosa. Rörelsen sköts av js/badge.js -->
+<div th:fragment="badge(p)" class="badge-3d">
+    <div class="badge-flip">
+        <div class="badge front" th:classappend="${p.company} ? 'company'">
+            <div class="badge-top with-photo">
+                <!-- Rund profilbild. Saknas den visas första bokstaven i namnet -->
+                <span class="badge-photo"><span aria-hidden="true" th:text="${#strings.substring(p.headline, 0, 1)}">A</span><img th:if="${p.avatarUrl}" th:src="${p.avatarUrl}" alt=""></span>
+                <span><b>Hej</b><span th:text="${p.company} ? 'vi heter' : 'jag heter'">jag heter</span></span>
+            </div>
+            <div class="badge-name write" th:text="${p.headline}">Namn</div>
+            <div class="badge-foot" th:text="${p.location} ?: 'Connectly'">Stad</div>
+            <div class="shine"></div>
+        </div>
+        <div class="badge back" th:classappend="${p.company} ? 'company'">
+            <div class="badge-top"><b th:text="${p.company} ? 'Säg hej till oss' : 'Säg hej till mig'">Säg hej</b></div>
+            <div class="badge-back-text">
+                <p th:if="${p.niche}" th:text="${p.niche}">Nisch</p>
+                <p th:if="${p.instagramHandle}" th:text="'@' + ${p.instagramHandle}">@namn</p>
+                <p th:if="${p.niche == null and p.instagramHandle == null}">Kul att du tittade in!</p>
+            </div>
+            <div class="shine"></div>
+        </div>
+    </div>
+    <button type="button" class="flip-button" aria-pressed="false">Vänd på lappen</button>
+</div>
+</body>
+</html>

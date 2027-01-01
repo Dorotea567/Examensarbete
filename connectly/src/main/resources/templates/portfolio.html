@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Profilsidan: stor bild i bakgrunden, namnlappen till vänster, tre arbeten i mitten och knapparna till höger.
+     p = en Profile, own = true när man tittar på sin egen sida -->
+<main th:fragment="portfolio(p, own)" class="wide" th:classappend="${p.company} ? 'company-page'">
+    <section class="stage" th:classappend="${p.coverUrl} ? 'has-cover'">
+        <img class="cover" th:if="${p.coverUrl}" th:src="${p.coverUrl}" alt="">
+        <div class="disco" th:unless="${p.coverUrl}" aria-hidden="true"></div>
+
+        <div class="stage-grid">
+            <div class="hanging"><div class="strap"></div><div th:replace="~{badge :: badge(${p})}"></div></div>
+
+            <div class="works" th:unless="${p.works.isEmpty()}">
+                <button type="button" class="work" th:each="url, i : ${p.works}" th:style="|--i:${i.index}|"
+                        th:attr="aria-label=|Visa arbete ${i.count} större|">
+                    <img th:src="${url}" th:alt="|Arbete ${i.count} av ${p.headline}|">
+                </button>
+            </div>
+            <div class="works-empty" th:if="${p.works.isEmpty()}">
+                <h1 th:text="${p.headline}">Namn</h1>
+                <p class="lead" th:if="${own}">Här visas tre bilder på det du är mest stolt över.</p>
+                <a class="btn" th:if="${own}" th:href="@{/profile/me/edit}">Lägg till bilder</a>
+            </div>
+
+            <nav class="rail" aria-label="Knappar för profilen">
+                <th:block th:if="${own}">
+            <a th:href="@{/profile/me/edit}"><span class="rail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg></span>Redigera</a>
+            <a th:href="@{/p/{slug}(slug=${p.slug})}"><span class="rail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Förhandsvisa</a>
+                </th:block>
+                <th:block th:unless="${own}">
+                    <!-- Följ och Bjud in är inte byggda i Java än, därför är de avstängda -->
+            <button type="button" disabled title="Kommer snart"><span class="rail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Följ</button>
+            <a th:if="${p.instagramHandle}" th:href="'https://ig.me/m/' + ${p.instagramHandle}" target="_blank" rel="noopener"><span class="rail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></span>Skriv</a>
+            <button type="button" th:unless="${p.company}" disabled title="Kommer snart"><span class="rail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></span>Bjud in</button>
+            <a th:if="${p.website}" th:href="${p.website}" target="_blank" rel="noopener"><span class="rail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 6 5 12 0 18M12 3c-5 6-5 12 0 18"/></svg></span>Webbplats</a>
+                </th:block>
+            <button type="button" class="share" th:data-path="@{/p/{slug}(slug=${p.slug})}"><span class="rail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></svg></span>Dela</button>
+            </nav>
+        </div>
+    </section>
+
+    <section class="about inner">
+        <div>
+            <h1 th:unless="${p.works.isEmpty()}" th:text="${p.headline}">Namn</h1>
+            <p class="kind" th:if="${p.niche}" th:text="${p.niche}">Nisch</p>
+        </div>
+        <div>
+            <p class="bio" th:if="${p.bio}" th:text="${p.bio}">Bio</p>
+            <p class="my-link" th:if="${p.instagramHandle}"><a th:href="'https://instagram.com/' + ${p.instagramHandle}" th:text="'@' + ${p.instagramHandle}">@namn</a></p>
+            <p class="my-link" th:if="${own}"><span th:text="${p.company} ? 'Er länk: ' : 'Din länk: '">Din länk: </span>/p/<span th:text="${p.slug}">slug</span></p>
+            <p class="my-link" th:if="${own and p.company}">Kontaktperson: <span th:text="${p.displayName}">Namn</span></p>
+        </div>
+    </section>
+
+    <!-- En bild i stort. Öppnas av js/portfolio.js, stängs med Esc eller ett klick -->
+    <dialog class="big-work" aria-label="Arbete i stort format"><button type="button" aria-label="Stäng">×</button><img alt=""></dialog>
+</main>
+</body>
+</html>

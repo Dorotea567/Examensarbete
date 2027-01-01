@@ -13,14 +13,17 @@
     <p th:if="${opportunities.isEmpty()}">Det finns inga öppna uppdrag just nu. Kom tillbaka snart!</p>
 
     <!-- En ruta för varje öppet uppdrag -->
-    <div class="card" th:each="o : ${opportunities}" th:with="company=${companies.get(o.companyProfileId)}">
-        <h2><a th:href="@{/opportunities/{id}(id=${o.id})}" th:text="${o.title}">Titel</a></h2>
-        <p>Av <a th:href="@{/p/{slug}(slug=${company.slug})}" th:text="${company.headline}">Företaget</a></p>
-        <p th:text="${#strings.abbreviate(o.description, 200)}">Beskrivning</p>
-        <span class="tag" th:if="${o.location}" th:text="${o.location}">Stockholm</span>
-        <span class="tag" th:if="${o.compensation}" th:text="${o.compensation}">5 000 kr</span>
-        <span class="tag" th:if="${o.deadline}" th:text="'Sök senast ' + ${o.deadline}">Sök senast 2027-01-31</span>
-    </div>
+    <article class="job" th:each="o : ${opportunities}" th:with="company=${companies.get(o.companyProfileId)}">
+        <div>
+            <p class="from">Hej från <a th:href="@{/p/{slug}(slug=${company.slug})}" th:text="${company.headline}">Företaget</a></p>
+            <h2><a th:href="@{/opportunities/{id}(id=${o.id})}" th:text="${o.title}">Titel</a></h2>
+            <p th:text="${#strings.abbreviate(o.description, 200)}">Beskrivning</p>
+            <span class="tag" th:if="${o.location}" th:text="${o.location}">Stockholm</span>
+            <span class="tag" th:if="${o.deadline}" th:text="'Sök senast ' + ${o.deadline}">Sök senast</span>
+        </div>
+        <p class="pay" th:if="${o.compensation}" th:text="${o.compensation}">5 000 kr</p>
+    </article>
 </main>
+<footer th:replace="~{layout :: footer}"></footer>
 </body>
 </html>

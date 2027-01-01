@@ -3,7 +3,10 @@ package se.connectly.profile;
 import jakarta.persistence.*;
 
 import java.time.Instant;
+import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
+import java.util.stream.Stream;
 
 @Entity
 @Table(name= "profile")
@@ -43,6 +46,18 @@ public class Profile {
     private String companyName;
 
     private String website;
+
+    @Column(name = "cover_url")
+    private String coverUrl;
+
+    @Column(name = "work1_url")
+    private String work1Url;
+
+    @Column(name = "work2_url")
+    private String work2Url;
+
+    @Column(name = "work3_url")
+    private String work3Url;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -118,6 +133,27 @@ public class Profile {
         return website;
     }
 
+    public String getCoverUrl() {
+        return coverUrl;
+    }
+
+    public String getWork1Url() {
+        return work1Url;
+    }
+
+    public String getWork2Url() {
+        return work2Url;
+    }
+
+    public String getWork3Url() {
+        return work3Url;
+    }
+
+    /** Bilderna som är ifyllda, i ordning. Tom lista om inga finns. */
+    public List<String> getWorks() {
+        return Stream.of(work1Url, work2Url, work3Url).filter(Objects::nonNull).toList();
+    }
+
     public boolean isCompany(){
         return type == ProfileType.COMPANY;
     }
@@ -135,6 +171,13 @@ public class Profile {
        this.avatarUrl = avatarUrl;
        this.companyName = companyName;
        this.website = website;
+    }
+
+    public void updateImages(String coverUrl, String work1Url, String work2Url, String work3Url) {
+        this.coverUrl = coverUrl;
+        this.work1Url = work1Url;
+        this.work2Url = work2Url;
+        this.work3Url = work3Url;
     }
 
 }

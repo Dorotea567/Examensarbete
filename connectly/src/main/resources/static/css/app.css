@@ -1,22 +1,304 @@
-:root { --ink:#141414; --muted:#6b6b6b; --line:#e6e3dd; --bg:#faf8f4; --accent:#ff5a36; }
-* { box-sizing: border-box; }
-body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
-header { display:flex; justify-content:space-between; align-items:center; padding:20px 40px; border-bottom:1px solid var(--line); }
-.logo { font-weight:800; letter-spacing:-0.02em; font-size:22px; text-decoration:none; color:var(--ink); }
-.logo span { color:var(--accent); }
-main { max-width:880px; margin:0 auto; padding:72px 40px; }
-h1 { font-size:56px; line-height:1.02; letter-spacing:-0.03em; margin:0 0 20px; }
-p.lead { font-size:20px; color:var(--muted); max-width:560px; }
-.btn { display:inline-block; padding:12px 20px; border-radius:999px; background:var(--ink); color:#fff; text-decoration:none; border:0; font:inherit; cursor:pointer; }
-.btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--ink); }
-.card { margin-top:40px; padding:24px; border:1px solid var(--line); border-radius:16px; background:#fff; }
-.tag { display:inline-block; padding:4px 10px; border-radius:999px; background:#f1eee8; font-size:13px; margin-right:6px; }
-nav { display:flex; gap:12px; align-items:center; }
+/* ==========================================================
+   1. TYPSNITT – ligger i vårt eget projekt (inget hämtas från Google)
+   ========================================================== */
+@font-face { font-family:"Familjen Grotesk"; src:url("fonts/familjen-grotesk.woff2") format("woff2"); font-weight:400 700; font-display:swap; }
+@font-face { font-family:"Caveat Brush"; src:url("fonts/caveat-brush.woff2") format("woff2"); font-display:swap; }
 
+/* ==========================================================
+   2. VARIABLER – ändra en färg här så ändras den på hela sajten
+   ========================================================== */
+:root {
+    --ink:#12213d;        /* text och mörka knappar */
+    --muted:#56607a;      /* mindre viktig text */
+    --line:#ece4ee;       /* tunna linjer */
+    --bg:#ffffff;
+    --pink:#ffe6f0;       /* stora färgytor */
+    --pink-soft:#fff3f8;  /* ljusa ytor, taggar */
+    --creator:#d3237a;    /* kreatörer, samma rosa familj som loggan */
+    --lavender:#ece6ff;   /* från C:et i loggan */
+    --company:#35509a;    /* företag */
+    --ok:#116b43;
+    --hand:"Caveat Brush", "Comic Sans MS", cursive;
+}
 
-/*
-pofilbild
- */
+/* ==========================================================
+   3. GRUNDEN
+   ========================================================== */
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; display:flex; flex-direction:column; font:17px/1.55 "Familjen Grotesk", system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+main { width:100%; max-width:960px; margin:0 auto; padding:64px 32px 96px; flex:1; }
+main.wide { max-width:none; padding:0; }      /* för sidor med färg ända ut i kanten */
+.inner { max-width:1200px; margin:0 auto; padding:0 32px; }
+h1 { font-size:clamp(38px, 6vw, 64px); line-height:1; letter-spacing:-0.03em; margin:0 0 20px; text-wrap:balance; overflow-wrap:break-word; }
+h2 { font-size:26px; line-height:1.15; letter-spacing:-0.015em; margin:0 0 10px; }
+p { max-width:68ch; }
+p.lead { font-size:20px; color:var(--muted); max-width:560px; margin-top:0; }
+a { color:inherit; text-underline-offset:3px; }
+a:hover { color:var(--creator); }
+:focus-visible { outline:3px solid var(--company); outline-offset:3px; }
+
+/* ==========================================================
+   4. MENY OCH SIDFOT
+   ========================================================== */
+body > header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px 24px; padding:16px 32px; border-bottom:1px solid var(--line); }
+.logo img { display:block; width:auto; height:48px; }
+nav { display:flex; flex-wrap:wrap; gap:6px 22px; align-items:center; }
+nav form { margin:0; }
+nav a:not(.btn) { text-decoration:none; padding:8px 0; border-bottom:2px solid transparent; }
+nav a:not(.btn):hover { color:inherit; border-color:var(--creator); }
+body > footer { background:var(--ink); color:#fff; padding:36px 32px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 32px; }
+body > footer p { margin:0; }
+
+/* ==========================================================
+   5. KNAPPAR, KORT OCH TAGGAR
+   ========================================================== */
+.btn { display:inline-block; padding:11px 20px; border-radius:10px; background:var(--ink); color:#fff; text-decoration:none; border:2px solid var(--ink); font:inherit; font-weight:600; line-height:1.3; cursor:pointer; }
+.btn:hover { background:var(--creator); border-color:var(--creator); color:#fff; }
+.btn.ghost { background:transparent; color:var(--ink); }
+.btn.ghost:hover { background:var(--ink); border-color:var(--ink); color:#fff; }
+.card { margin-top:24px; padding:26px 28px; border:1px solid var(--line); border-radius:14px; background:#fff; }
+.card > :first-child { margin-top:0; }
+.card > :last-child { margin-bottom:0; }
+.tag { display:inline-block; padding:4px 11px; border-radius:7px; background:var(--pink-soft); font-size:15px; margin:0 6px 6px 0; }
+
+/* ==========================================================
+   6. FORMULÄR
+   ========================================================== */
+label { display:block; font-weight:600; margin-top:22px; max-width:620px; }
+input, textarea { display:block; width:100%; margin-top:6px; padding:12px 14px; font:inherit; font-weight:400; color:var(--ink); background:#fff; border:1px solid #9b8f9f; border-radius:10px; }
+textarea { resize:vertical; }
+input:focus, textarea:focus { border-color:var(--company); outline:2px solid var(--company); outline-offset:0; }
+label + p { margin:6px 0 0; color:#b3240a; font-size:15px; }     /* felraden direkt efter ett fält */
+form > .btn { margin-top:26px; margin-right:14px; }
+nav form > .btn, .card div form > .btn { margin:0; }
+
+/* ==========================================================
+   7. PROFILBILD
+   ========================================================== */
 .avatar { width:120px; height:120px; border-radius:50%; object-fit:cover; display:block; margin-bottom:16px; }
-.avatar-letter { display:flex; align-items:center; justify-content:center; background:var(--accent); color:#fff; font-size:48px; font-weight:800; text-transform:uppercase; }
+.avatar-letter { display:flex; align-items:center; justify-content:center; background:var(--creator); color:#fff; font-size:48px; font-weight:700; text-transform:uppercase; }
 
+/* ==========================================================
+   8. NAMNLAPPEN – Connectlys egen detalj. Röd = kreatör, blå = företag
+   ========================================================== */
+.badge { width:280px; max-width:100%; border-radius:18px; overflow:hidden; background:#fff; border:7px solid var(--creator); box-shadow:0 14px 28px rgba(31,21,36,.18); text-align:center; }
+.badge-top { margin:-1px -1px 0; background:var(--creator); color:#fff; padding:6px 10px 12px; line-height:1.1; font-size:17px; }
+.badge-top b { display:block; font-size:34px; letter-spacing:-0.02em; }
+.badge-name { font-family:var(--hand); font-size:46px; line-height:1; padding:26px 12px 14px; overflow-wrap:anywhere; }
+.badge-foot { padding:0 12px 16px; color:var(--muted); font-size:15px; }
+.badge.company { border-color:var(--company); }
+.badge.company .badge-top { background:var(--company); }
+
+@media (max-width:640px) {
+    main { padding:40px 18px 64px; }
+    main.wide { padding:0; }
+    .inner { padding:0 18px; }
+    body > header, body > footer { padding-left:18px; padding-right:18px; }
+    .card { padding:20px; }
+}
+
+/* STARTSIDAN */
+.hero { background:var(--pink); overflow:hidden; }
+.hero .lead { color:var(--ink); }
+.hero-grid .lead { max-width:460px; }
+.hero-grid { display:grid; grid-template-columns:1.05fr 1fr; gap:40px; align-items:center; min-height:600px; padding-top:56px; padding-bottom:56px; }
+.hero h1 { font-size:clamp(44px, 6.4vw, 84px); line-height:.95; }
+.actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+/* Bildspelet som ett Instagram-inlägg. scroll-snap gör att man kan svepa och att bilden stannar rätt */
+.slides { position:relative; width:100%; max-width:400px; margin:0 0 0 auto; }
+.post { background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 18px 40px rgba(18,33,61,.14); }
+.post-top { display:flex; align-items:center; gap:10px; margin:0; padding:12px 16px; font-weight:600; }
+.post-top a { text-decoration:none; }
+.post-top img { width:38px; height:38px; padding:3px; border-radius:50%; border:2px solid var(--creator); object-fit:cover; object-position:left; }
+.slide-window { position:relative; }
+.slide-track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+.slide-track::-webkit-scrollbar { display:none; }
+.slide { flex:0 0 100%; margin:0; aspect-ratio:1; scroll-snap-align:start; scroll-snap-stop:always; display:grid; place-items:center; overflow:hidden; }
+.slide img { width:100%; height:100%; object-fit:cover; object-position:72% 50%; }
+.slide .badge { transform:rotate(4deg); }
+.slide figcaption { display:none; }            /* texten visas under bilden i stället, av slides.js */
+.creator-slide { background:#ffc4dc; }
+.company-slide { background:var(--lavender); }
+.slide-count { position:absolute; top:14px; right:14px; padding:3px 11px; border-radius:99px; background:rgba(18,33,61,.75); color:#fff; font-size:14px; }
+.slide-window button { position:absolute; top:50%; translate:0 -50%; width:44px; height:44px; padding:0 0 4px; border:0; border-radius:50%; background:rgba(255,255,255,.92); color:var(--ink); font:inherit; font-size:28px; line-height:1; cursor:pointer; }
+.slide-window button:hover { background:var(--creator); color:#fff; }
+.slide-window button[hidden] { display:none; }
+.slide-prev { left:12px; }
+.slide-next { right:12px; }
+.slide-dots { display:flex; justify-content:center; gap:6px; padding:14px 0 0; }
+.slide-dots i { width:8px; height:8px; border-radius:50%; background:#cdc6d6; transition:background .2s, transform .2s; }
+.slide-dots i.on { background:var(--creator); transform:scale(1.25); }
+.slide-caption { margin:0; padding:8px 18px 18px; min-height:53px; text-align:center; }
+/* Namnlappen i sitt band. Hänger från överkanten; lanyard.js svänger den */
+.lanyard { position:absolute; z-index:2; right:calc(100% + 4px); top:-90px; width:210px; transform-origin:50% 0; touch-action:pan-y; }
+.strap { width:22px; height:370px; margin:0 auto -4px; background:repeating-linear-gradient(-45deg, var(--creator) 0 16px, #ff8cc6 16px 24px); border-radius:0 0 4px 4px; }
+.mine { width:210px; cursor:grab; user-select:none; }
+.mine:active { cursor:grabbing; }
+.mine .badge-name { font-size:42px; padding:18px 10px 22px; }
+.mine, .mine .badge-top { transition:background-color .3s, border-color .3s; }
+/* Namnet skrivs fram från vänster till höger */
+.write { animation:write .9s ease-out both; }
+@keyframes write { from { clip-path:inset(-10% 100% -10% 0); } to { clip-path:inset(-10% -10% -10% 0); } }
+/* Discoljus: ljusprickar som sakta snurrar bakom innehållet */
+.hero { position:relative; }
+.hero > .inner { position:relative; }
+.disco { position:absolute; left:50%; top:50%; width:max(150vw, 1500px); aspect-ratio:1; translate:-50% -50%; pointer-events:none; opacity:.65;
+    background:
+        radial-gradient(ellipse 20px 13px at 50% 50%, #fff 60%, transparent 100%) 0 0 / 170px 150px,
+        radial-gradient(ellipse 13px 9px at 50% 50%, #dccfff 60%, transparent 100%) 60px 85px / 210px 190px,
+        radial-gradient(ellipse 9px 7px at 50% 50%, #ffb3d5 60%, transparent 100%) 120px 30px / 260px 230px;
+    animation:disco 120s linear infinite; }
+@keyframes disco { to { rotate:360deg; } }
+/* Delar som glider in när man scrollar. Webbläsare utan stöd visar dem direkt */
+@supports (animation-timeline:view()) {
+    @media (prefers-reduced-motion:no-preference) {
+        .steps li, .film video, .side > * { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% entry 90%; }
+    }
+}
+@keyframes rise { from { opacity:0; transform:translateY(50px); } to { opacity:1; transform:none; } }
+/* Bandet med företag */
+.band { overflow:hidden; border-bottom:1px solid var(--line); padding:20px 0; }
+.band-track { display:flex; width:max-content; animation:band 40s linear infinite; }
+.band:hover .band-track, .band:focus-within .band-track { animation-play-state:paused; }
+.band ul { display:flex; flex:none; justify-content:space-around; min-width:100vw; list-style:none; margin:0; padding:0; }
+.band a { display:flex; align-items:center; gap:10px; padding:4px 32px; font-size:22px; font-weight:600; text-decoration:none; white-space:nowrap; }
+.band img { width:34px; height:34px; border-radius:8px; object-fit:cover; }
+@keyframes band { to { transform:translateX(-50%); } }
+@media (prefers-reduced-motion:reduce) { .band-track, .disco, .write, .work, .stage .cover { animation:none; } .band { overflow-x:auto; } }
+/* Filmen */
+.film { background:var(--lavender); padding:72px 0; }
+.film-grid { display:grid; grid-template-columns:1fr 1.7fr; gap:48px; align-items:center; }
+.film h2 { font-size:clamp(30px, 4vw, 46px); letter-spacing:-0.03em; line-height:1; }
+.film video { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:18px; background:var(--ink); }
+.steps { padding-top:80px; padding-bottom:80px; }
+.steps > h2, .side h2 { font-size:clamp(30px, 4vw, 46px); letter-spacing:-0.03em; line-height:1; }
+.steps ol { list-style:none; margin:36px 0 0; padding:0; display:grid; grid-template-columns:repeat(3, 1fr); gap:36px; }
+.steps li { border-top:3px solid var(--ink); padding-top:16px; }
+.steps h3 { font-size:22px; margin:0 0 6px; }
+.steps p { margin:0; color:var(--muted); }
+.sides { display:grid; grid-template-columns:1fr 1fr; color:#fff; }
+.side { padding:64px max(32px, calc((100vw - 1200px) / 2 + 32px)); }
+.side + .side { padding-left:56px; }
+.side.creator { background:var(--creator); }
+.side.company { background:var(--company); }
+.side p { font-size:19px; max-width:38ch; }
+.side .btn { background:#fff; border-color:#fff; color:var(--ink); }
+/* TAVLAN */
+.job { display:flex; justify-content:space-between; gap:32px; padding:30px 0; border-top:1px solid var(--line); }
+.job h2 { font-size:32px; letter-spacing:-0.025em; }
+.job h2 a { text-decoration:none; }
+.from { margin:0 0 6px; color:var(--company); font-weight:600; }
+.pay { flex:none; margin:0; font-family:var(--hand); font-size:34px; line-height:1.1; color:var(--creator); }
+/* PROFILEN */
+.company-hero { background:#e3eaff; }
+.kind { margin:0 0 12px; font-weight:600; font-size:20px; color:var(--creator); }
+.company-hero .kind { color:var(--company); }
+.my-link { margin:18px 0 0; color:var(--muted); }
+/* 3D-lappen. badge.js ändrar --rx, --ry (lutning) och --mx, --my (var ljuset träffar) */
+.badge-3d { position:relative; width:min(370px, 100%); perspective:1100px; margin:0 auto; text-align:center; }
+.badge-3d .badge { position:relative; width:100%; box-shadow:0 26px 50px rgba(18,33,61,.24); }
+.badge-3d > .badge, .badge-flip { transform:rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + var(--flip, 0deg))) rotate(-3deg); transition:transform .5s cubic-bezier(.2, .9, .3, 1.2); }
+.badge-3d.live > .badge, .badge-3d.live .badge-flip { transition-duration:.12s; }
+.badge-flip { display:grid; transform-style:preserve-3d; cursor:pointer; }
+.badge-flip > .badge { grid-area:1 / 1; backface-visibility:hidden; -webkit-backface-visibility:hidden; display:flex; flex-direction:column; }
+.badge-flip .back { transform:rotateY(180deg); }
+.badge-3d.flipped { --flip:180deg; }
+.badge-3d .badge-name { font-size:clamp(46px, 5vw, 66px); padding:34px 14px 18px; margin:auto 0; }
+.with-photo { display:flex; align-items:center; gap:14px; padding:12px 16px 14px; text-align:left; }
+.badge-photo { position:relative; flex:none; display:grid; place-items:center; width:84px; height:84px; border:4px solid #fff; border-radius:50%; overflow:hidden; background:#fff; color:var(--creator); font-size:40px; font-weight:700; text-transform:uppercase; }
+.badge.company .badge-photo { color:var(--company); }
+.badge-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.badge-photo img[hidden] { display:none; }
+.badge-back-text { margin:auto 0; padding:24px; font-family:var(--hand); font-size:30px; line-height:1.15; }
+.badge-back-text p { margin:0 0 12px; overflow-wrap:anywhere; }
+.shine { position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .3s; background:radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.75), rgba(190,170,255,.32) 28%, rgba(255,140,200,.22) 48%, rgba(140,220,255,.2) 66%, transparent 82%); }
+.live .shine { opacity:1; }
+.flip-button { margin-top:26px; padding:8px 16px; border:0; background:none; color:var(--ink); font:inherit; font-weight:600; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+/* Scenen: stor bild i bakgrunden, lapp + tre arbeten + knappar ovanpå */
+.stage { position:relative; overflow:hidden; background:var(--pink); }
+.company-page .stage { background:#e3eaff; }
+.cover { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.stage .cover { animation:zoom 1.6s ease-out both; }
+.has-cover::after { content:""; position:absolute; inset:0; background:linear-gradient(rgba(18,33,61,.3), rgba(18,33,61,.62)); }
+@keyframes zoom { from { transform:scale(1.12); } }
+.stage-grid { position:relative; z-index:1; display:grid; grid-template-columns:230px minmax(0, 1fr) 92px; gap:44px; align-items:center; max-width:1360px; min-height:min(720px, calc(100vh - 80px)); margin:0 auto; padding:0 32px; }
+.hanging { align-self:start; }
+.hanging .strap { height:150px; }
+.hanging .badge-3d .badge-name { font-size:42px; padding:24px 10px 12px; }
+.hanging .with-photo { gap:10px; padding:8px 10px 12px; }
+.hanging .badge-photo { width:68px; height:68px; font-size:32px; }
+.hanging .badge-back-text { font-size:22px; padding:12px; }
+.hanging .badge-flip { transform:rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + var(--flip, 0deg))); }
+.has-cover .flip-button { color:#fff; }
+.company-page .strap { background:repeating-linear-gradient(-45deg, var(--company) 0 16px, #9db2f2 16px 24px); }
+.works { display:flex; gap:20px; }
+.work { flex:1 1 0; min-width:0; aspect-ratio:3/4; padding:0; border:0; border-radius:14px; overflow:hidden; background:none; box-shadow:0 22px 44px rgba(8,14,32,.38); cursor:zoom-in; transition:transform .35s cubic-bezier(.2, .9, .3, 1.3), flex-grow .35s; animation:deal .8s cubic-bezier(.2, .9, .3, 1.1) calc(.15s + var(--i) * .13s) backwards; }
+.work img { display:block; width:100%; height:100%; object-fit:cover; }
+.work:hover, .work:focus-visible { flex-grow:1.25; transform:translateY(-8px); }
+@keyframes deal { from { opacity:0; transform:translate(-160px, 120px) rotate(-14deg); } }
+.works-empty { max-width:560px; }
+.has-cover .works-empty, .has-cover .works-empty .lead { color:#fff; }
+.rail { display:flex; flex-direction:column; gap:20px; align-items:center; }
+.rail a, .rail button, .rail a:not(.btn) { display:flex; flex-direction:column; align-items:center; gap:6px; padding:0; border:0; background:none; color:inherit; font:inherit; font-size:15px; font-weight:600; text-decoration:none; cursor:pointer; }
+.has-cover .rail { color:#fff; }
+.rail-icon { display:grid; place-items:center; width:56px; height:56px; border-radius:50%; background:#fff; color:var(--ink); box-shadow:0 6px 16px rgba(8,14,32,.2); transition:transform .25s cubic-bezier(.2, .9, .3, 1.6), background .2s, color .2s; }
+.rail svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.rail a:hover .rail-icon, .rail button:enabled:hover .rail-icon { transform:scale(1.12); background:var(--creator); color:#fff; }
+.company-page .rail a:hover .rail-icon, .company-page .rail button:enabled:hover .rail-icon { background:var(--company); }
+.rail button:disabled { cursor:not-allowed; }
+.about { display:grid; grid-template-columns:1fr 1.2fr; gap:24px 64px; padding-top:64px; padding-bottom:80px; }
+.about h1 { margin-bottom:12px; }
+.bio { margin:0; font-size:21px; white-space:pre-line; }
+.company-page .kind { color:var(--company); }
+.big-work { width:fit-content; max-width:92vw; max-height:92vh; padding:0; border:0; border-radius:16px; background:none; }
+.big-work::backdrop { background:rgba(12,20,42,.86); }
+.big-work img { display:block; max-width:92vw; max-height:88vh; min-height:min(60vh, 92vw); object-fit:contain; }
+.big-work button { position:absolute; top:12px; right:12px; width:46px; height:46px; border:0; border-radius:50%; background:#fff; color:var(--ink); font:inherit; font-size:26px; line-height:1; cursor:pointer; }
+/* Förhandsvisningen av bilderna när man redigerar */
+.form-part { margin:44px 0 0; }
+.preview > img.cover { position:absolute; }
+.cover[hidden], .mini-works img[hidden] { display:none; }
+.mini-works { display:flex; gap:10px; margin-top:34px; }
+.mini-works img { flex:1 1 0; min-width:0; aspect-ratio:3/4; object-fit:cover; border-radius:8px; box-shadow:0 6px 14px rgba(8,14,32,.25); }
+.preview .meter-text { width:fit-content; padding:3px 12px; border-radius:8px; background:#fff; }
+/* REDIGERA med förhandsvisning */
+.edit-grid { display:grid; grid-template-columns:minmax(0, 1fr) 460px; gap:64px; padding-top:56px; padding-bottom:80px; align-items:start; }
+.preview { position:sticky; top:24px; overflow:hidden; padding:64px 44px 36px; border-radius:24px; background:var(--pink); text-align:center; }
+.preview.company-hero { background:#e3eaff; }
+.preview > :not(.disco) { position:relative; }
+.preview .disco { width:1100px; }
+.meter-text { margin:40px auto 10px; font-weight:600; }
+.meter { height:12px; border-radius:99px; background:#fff; overflow:hidden; }
+.meter span { display:block; height:100%; width:0; border-radius:99px; background:var(--creator); transition:width .5s cubic-bezier(.2, .9, .3, 1.2); }
+.company-hero .meter span { background:var(--company); }
+.pop { animation:pop .25s; }
+@keyframes pop { 50% { scale:1.06; } }
+/* Konfetti när profilen är sparad */
+.confetti { position:fixed; z-index:50; top:-20px; width:11px; height:17px; pointer-events:none; animation:fall var(--t) cubic-bezier(.3, .2, .7, 1) var(--d) both; }
+@keyframes fall { to { transform:translate(var(--x), 110vh) rotate(var(--r)) rotateX(720deg); } }
+@media (max-width:860px) {
+    .hero-grid, .steps ol, .sides { grid-template-columns:minmax(0, 1fr); }
+    .hero-grid { min-height:0; }
+    .edit-grid { grid-template-columns:minmax(0, 1fr); gap:28px; padding-top:28px; }
+    .preview { position:relative; top:0; order:-1; padding:40px 24px 28px; }
+    .stage-grid { grid-template-columns:minmax(0, 1fr); gap:26px; min-height:0; padding:0 18px 32px; }
+    .hanging { width:210px; margin:0 auto; }
+    .hanging .strap { height:44px; }
+    .works { margin:0 -18px -20px; padding:10px 18px 44px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:18px; scrollbar-width:none; }
+    .work { flex:0 0 72%; scroll-snap-align:start; }
+    .rail { flex-direction:row; justify-content:center; flex-wrap:wrap; gap:22px; }
+    .about { grid-template-columns:minmax(0, 1fr); padding-top:40px; padding-bottom:56px; }
+    .film-grid { grid-template-columns:minmax(0, 1fr); gap:20px; }
+    .slides { max-width:460px; margin:0 auto; }
+    .lanyard { position:relative; right:auto; top:0; margin:0 auto; }
+    .strap { height:64px; }
+    .side, .side + .side { padding:44px 18px; }
+    .job { flex-direction:column; gap:10px; }
+}
+
+/* UNDERMENYN */
+.menu { position:relative; }
+.submenu { position:absolute; z-index:10; top:100%; left:-18px; min-width:220px; padding:8px; background:#fff; border:1px solid var(--line); border-radius:12px; box-shadow:0 14px 30px rgba(18,33,61,.14); visibility:hidden; opacity:0; transition:opacity .15s; }
+.menu:hover .submenu, .menu:focus-within .submenu { visibility:visible; opacity:1; }
+nav .submenu a { display:block; padding:10px 12px; border:0; border-radius:8px; }
+nav .submenu a:hover { background:var(--pink); }

@@ -54,11 +54,18 @@ public class ProfileService {
                 form.avatarUrl(),
                 companyName,
                 website);
+        profile.updateImages(form.coverUrl(), form.work1Url(), form.work2Url(), form.work3Url());
     }
 
     @Transactional(readOnly = true)
     public List<Profile> findByIds(Collection<UUID> ids) {
         return profiles.findAllById(ids);
+    }
+
+    /** De senaste företagen som har fyllt i sitt företagsnamn. Visas i bandet på startsidan. */
+    @Transactional(readOnly = true)
+    public List<Profile> findCompaniesWithName() {
+        return profiles.findTop20ByTypeAndCompanyNameIsNotNullOrderByCreatedAtDesc(ProfileType.COMPANY);
     }
 
     private Profile createProfile(AppUser user){
