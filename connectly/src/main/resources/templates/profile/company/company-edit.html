@@ -50,6 +50,28 @@
         </label>
         <p th:if="${#fields.hasErrors('location')}" th:errors="*{location}">Fel</p>
 
+
+        <h2 class="form-part">Bilder på er sida</h2>
+        <label>Stor bakgrundsbild (länk)
+            <input th:field="*{coverUrl}" placeholder="https://...">
+        </label>
+        <p th:if="${#fields.hasErrors('coverUrl')}" th:errors="*{coverUrl}">Fel</p>
+
+        <label>Mest stolt över, bild 1 (länk)
+            <input th:field="*{work1Url}" placeholder="https://...">
+        </label>
+        <p th:if="${#fields.hasErrors('work1Url')}" th:errors="*{work1Url}">Fel</p>
+
+        <label>Bild 2 (länk)
+            <input th:field="*{work2Url}" placeholder="https://...">
+        </label>
+        <p th:if="${#fields.hasErrors('work2Url')}" th:errors="*{work2Url}">Fel</p>
+
+        <label>Bild 3 (länk)
+            <input th:field="*{work3Url}" placeholder="https://...">
+        </label>
+        <p th:if="${#fields.hasErrors('work3Url')}" th:errors="*{work3Url}">Fel</p>
+
         <button class="btn" type="submit">Spara</button>
         <a th:href="@{/profile/me}">Avbryt</a>
     </form>
@@ -58,6 +80,7 @@
     <!-- Förhandsvisningen: js/preview.js fyller i lappen medan man skriver i formuläret -->
     <aside class="preview company-hero" aria-label="Förhandsvisning">
         <div class="disco" aria-hidden="true"></div>
+        <img class="cover" data-show="coverUrl" alt="" hidden>
         <div class="badge-3d">
             <div class="badge company">
                 <div class="badge-top"><b>Hej</b>vi heter</div>
@@ -67,6 +90,7 @@
                 <div class="shine"></div>
             </div>
         </div>
+        <div class="mini-works"><img data-show="work1Url" alt="" hidden><img data-show="work2Url" alt="" hidden><img data-show="work3Url" alt="" hidden></div>
         <p class="meter-text"></p>
         <div class="meter"><span></span></div>
     </aside>

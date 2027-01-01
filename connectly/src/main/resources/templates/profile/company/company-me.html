@@ -3,27 +3,10 @@
 <head th:replace="~{layout :: head('Min företagsprofil')}"></head>
 <body>
 <header th:replace="~{layout :: header}"></header>
-<main class="wide">
-    <!--/*@thymesVar id="profile" type="se.connectly.profile.Profile"*/-->
-    <section class="hero profile-hero company-hero">
-        <div class="disco" aria-hidden="true"></div>
-        <div class="inner profile-grid">
-            <div th:replace="~{badge :: badge(${profile})}"></div>
-            <div class="rise">
-                <p class="kind" th:if="${profile.niche}" th:text="${profile.niche}">Bransch</p>
-                <h1 th:text="${profile.headline}">Rubrik</h1>
-                <p class="lead" th:if="${profile.bio}" th:text="${profile.bio}">Bio</p>
-                <p class="actions">
-                    <a class="btn" th:href="@{/profile/me/edit}">Redigera företagsprofil</a>
-                    <a class="btn ghost" th:href="@{/p/{slug}(slug=${profile.slug})}">Se som andra ser den</a>
-                </p>
-                <p class="my-link">Er länk: /p/<span th:text="${profile.slug}">slug</span></p>
-                <p class="my-link">Kontaktperson: <span th:text="${profile.displayName}">Namn</span></p>
-            </div>
-        </div>
-    </section>
-</main>
+<!--/*@thymesVar id="profile" type="se.connectly.profile.Profile"*/-->
+<main th:replace="~{portfolio :: portfolio(${profile}, true)}"></main>
 <footer th:replace="~{layout :: footer}"></footer>
 <script th:src="@{/js/badge.js}" defer></script>
+<script th:src="@{/js/portfolio.js}" defer></script>
 </body>
 </html>

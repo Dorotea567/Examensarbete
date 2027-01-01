@@ -29,7 +29,23 @@ public record ProfileForm(
 
         @URL(protocol = "https")
         @Size(max = 500)
-        String website
+        String website,
+
+        @URL(protocol = "https")
+        @Size(max = 500)
+        String coverUrl,
+
+        @URL(protocol = "https")
+        @Size(max = 500)
+        String work1Url,
+
+        @URL(protocol = "https")
+        @Size(max = 500)
+        String work2Url,
+
+        @URL(protocol = "https")
+        @Size(max = 500)
+        String work3Url
 ) {
         static ProfileForm from(Profile profile){
                 return new ProfileForm(
@@ -40,6 +56,10 @@ public record ProfileForm(
                         profile.getLocation(),
                         profile.getAvatarUrl(),
                         profile.getCompanyName(),
-                        profile.getWebsite());
+                        profile.getWebsite(),
+                        profile.getCoverUrl(),
+                        profile.getWork1Url(),
+                        profile.getWork2Url(),
+                        profile.getWork3Url());
         }
 }

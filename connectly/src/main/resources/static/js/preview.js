@@ -28,9 +28,10 @@ function refresh() {
 }
 
 // Bilden visas först när den har laddats, så att en trasig länk inte syns
-const photo = document.querySelector('.badge-photo');
-photo.addEventListener('load', () => photo.hidden = false);
-photo.addEventListener('error', () => photo.hidden = true);
+document.querySelectorAll('img[data-show]').forEach(photo => {
+    photo.addEventListener('load', () => photo.hidden = false);
+    photo.addEventListener('error', () => photo.hidden = true);
+});
 
 form.addEventListener('input', refresh);
 refresh();

@@ -54,6 +54,7 @@ public class ProfileService {
                 form.avatarUrl(),
                 companyName,
                 website);
+        profile.updateImages(form.coverUrl(), form.work1Url(), form.work2Url(), form.work3Url());
     }
 
     @Transactional(readOnly = true)

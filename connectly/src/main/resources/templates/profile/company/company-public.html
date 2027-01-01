@@ -3,26 +3,10 @@
 <head th:replace="~{layout :: head(${profile.headline})}"></head>
 <body>
 <header th:replace="~{layout :: header}"></header>
-<main class="wide">
-    <!--/*@thymesVar id="profile" type="se.connectly.profile.Profile"*/-->
-    <section class="hero profile-hero company-hero">
-        <div class="disco" aria-hidden="true"></div>
-        <div class="inner profile-grid">
-            <div th:replace="~{badge :: badge(${profile})}"></div>
-            <div class="rise">
-                <p class="kind" th:if="${profile.niche}" th:text="${profile.niche}">Bransch</p>
-                <h1 th:text="${profile.headline}">Rubrik</h1>
-                <p class="lead" th:if="${profile.bio}" th:text="${profile.bio}">Bio</p>
-                <p class="actions">
-                    <a class="btn" th:if="${profile.website}" th:href="${profile.website}" target="_blank" rel="noopener">Till webbplatsen</a>
-                    <a class="btn ghost" th:if="${profile.instagramHandle}" th:href="'https://instagram.com/' + ${profile.instagramHandle}"
-                       th:text="'@' + ${profile.instagramHandle}">@namn</a>
-                </p>
-            </div>
-        </div>
-    </section>
-</main>
+<!--/*@thymesVar id="profile" type="se.connectly.profile.Profile"*/-->
+<main th:replace="~{portfolio :: portfolio(${profile}, false)}"></main>
 <footer th:replace="~{layout :: footer}"></footer>
 <script th:src="@{/js/badge.js}" defer></script>
+<script th:src="@{/js/portfolio.js}" defer></script>
 </body>
 </html>
