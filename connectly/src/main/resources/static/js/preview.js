@@ -21,6 +21,9 @@ function refresh() {
             target.classList.add('pop');
         }
     });
+    // Första bokstaven syns i cirkeln tills det finns en profilbild
+    document.querySelectorAll('[data-first]').forEach(target =>
+        target.textContent = form.elements[target.dataset.first].value.trim().charAt(0));
     const filled = fields.filter(field => field.value.trim()).length;
     const percent = Math.round(filled / fields.length * 100);
     meter.style.width = `${percent}%`;

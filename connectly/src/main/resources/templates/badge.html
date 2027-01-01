@@ -6,8 +6,11 @@
 <div th:fragment="badge(p)" class="badge-3d">
     <div class="badge-flip">
         <div class="badge front" th:classappend="${p.company} ? 'company'">
-            <div class="badge-top"><b>Hej</b><span th:text="${p.company} ? 'vi heter' : 'jag heter'">jag heter</span></div>
-            <img class="badge-photo" th:if="${p.avatarUrl}" th:src="${p.avatarUrl}" alt="">
+            <div class="badge-top with-photo">
+                <!-- Rund profilbild. Saknas den visas första bokstaven i namnet -->
+                <span class="badge-photo"><span aria-hidden="true" th:text="${#strings.substring(p.headline, 0, 1)}">A</span><img th:if="${p.avatarUrl}" th:src="${p.avatarUrl}" alt=""></span>
+                <span><b>Hej</b><span th:text="${p.company} ? 'vi heter' : 'jag heter'">jag heter</span></span>
+            </div>
             <div class="badge-name write" th:text="${p.headline}">Namn</div>
             <div class="badge-foot" th:text="${p.location} ?: 'Connectly'">Stad</div>
             <div class="shine"></div>
