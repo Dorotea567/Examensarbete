@@ -1,6 +1,9 @@
-/* Samma färger och typsnitt som i app.css */
+/* Inloggningen i Connectlys stil: samma vita meny, discoljus och namnlapp i band som i app.css */
 @font-face { font-family:"Familjen Grotesk"; src:url("fonts/familjen-grotesk.woff2") format("woff2"); font-weight:400 700; }
 :root {
+    --ink:#12213d;
+    --pink:#ffe6f0;
+    --creator:#d3237a;
     --pf-v5-global--primary-color--100:#d3237a;
     --pf-v5-global--primary-color--200:#a81860;
     --pf-v5-global--link--Color:#a81860;
@@ -8,19 +11,56 @@
     --pf-v5-global--FontFamily--text:"Familjen Grotesk", system-ui, sans-serif;
     --pf-v5-global--FontFamily--heading:"Familjen Grotesk", system-ui, sans-serif;
 }
-.login-pf body, body { background:#ffe6f0; color:#12213d; font-family:"Familjen Grotesk", system-ui, sans-serif; }
-#kc-header-wrapper { font-size:0; height:78px; background:url("../img/connectly-logo.png") center / contain no-repeat; }
-.pf-v5-c-login__main { border:0; border-top:10px solid #d3237a; border-radius:18px; overflow:hidden; box-shadow:0 16px 36px rgba(18,33,61,.14); }
-.pf-v5-c-login__main-header { border-top:0; }
-#kc-page-title { font-size:34px; font-weight:700; letter-spacing:-0.03em; }
-.pf-v5-c-button { border-radius:10px; font-weight:600; }
-.pf-v5-c-button.pf-m-primary { background:#12213d; padding-block:12px; }
-.pf-v5-c-button.pf-m-primary:hover { background:#d3237a; }
-.pf-v5-c-form-control { border-radius:10px; overflow:hidden; }
-.pf-v5-c-form-control { border:1px solid #8b93a8; }
+.login-pf body, body { background:var(--pink); color:var(--ink); font-family:"Familjen Grotesk", system-ui, sans-serif; overflow-x:hidden; }
+
+/* Discoljuset bakom lappen */
+body::before { content:""; position:fixed; z-index:-1; left:50%; top:50%; width:max(150vw, 1500px); aspect-ratio:1; translate:-50% -50%; opacity:.65; pointer-events:none;
+    background:
+        radial-gradient(ellipse 20px 13px at 50% 50%, #fff 60%, transparent 100%) 0 0 / 170px 150px,
+        radial-gradient(ellipse 13px 9px at 50% 50%, #dccfff 60%, transparent 100%) 60px 85px / 210px 190px,
+        radial-gradient(ellipse 9px 7px at 50% 50%, #ffb3d5 60%, transparent 100%) 120px 30px / 260px 230px;
+    animation:disco 120s linear infinite; }
+@keyframes disco { to { rotate:360deg; } }
+
+/* Menyn med loggan */
+.pf-v5-c-login { display:block; min-height:100vh; padding:0; }
+.pf-v5-c-login__container { display:block; width:100%; max-width:none; padding:0 0 60px; }
+#kc-header { position:relative; z-index:2; margin:0; padding:16px 32px; background:#fff; border-bottom:1px solid #ece4ee; }
+#kc-header-wrapper { width:129px; height:48px; margin:0; padding:0; font-size:0; background:url("../img/connectly-logo.png") left center / contain no-repeat; }
+
+/* Lappen som hänger i sitt band och gungar till när sidan öppnas */
+.pf-v5-c-login__main { position:relative; width:calc(100% - 36px); max-width:470px; margin:110px auto 0; background:#fff; border:8px solid var(--creator); border-radius:22px; box-shadow:0 26px 50px rgba(18,33,61,.2); transform-origin:50% -110px; animation:swing 2.6s ease-out both; }
+.pf-v5-c-login__main::before { content:""; position:absolute; left:50%; bottom:calc(100% + 4px); width:24px; height:260px; translate:-50% 0; background:repeating-linear-gradient(-45deg, var(--creator) 0 16px, #ff8cc6 16px 24px); }
+@keyframes swing { 0% { transform:rotate(9deg); } 22% { transform:rotate(-6deg); } 44% { transform:rotate(3.5deg); } 64% { transform:rotate(-1.8deg); } 82% { transform:rotate(.8deg); } 100% { transform:none; } }
+.pf-v5-c-login__main-header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin:-1px -1px 0; padding:16px 24px 22px; border:0; background:var(--creator); color:#fff; }
+#kc-page-title { flex:1 1 200px; color:#fff; font-size:42px; font-weight:700; line-height:1; letter-spacing:-0.03em; }
+.pf-v5-c-login__main-header-utilities { margin:0; }
+.pf-v5-c-login__main-body { padding:26px 24px 8px; }
+.pf-v5-c-login__main-footer { padding:0 0 18px; }
+
+/* Fält och knappar */
+.pf-v5-c-form-control { border:1px solid #8b93a8; border-radius:10px; overflow:hidden; background:#fff; }
 .pf-v5-c-form-control::before, .pf-v5-c-form-control::after { border:0; }
 .pf-v5-c-form-control:focus-within { border-color:#35509a; box-shadow:0 0 0 2px #35509a; }
 .pf-v5-c-form-control > :focus { outline:0; }
+.pf-v5-c-login__main-header-utilities .pf-v5-c-form-control { border-color:#fff; color:var(--ink); }
+.pf-v5-c-button { border-radius:10px; font-weight:600; }
+.pf-v5-c-button.pf-m-primary { padding-block:13px; background:var(--ink); transition:background .2s; }
+.pf-v5-c-button.pf-m-primary:hover { background:var(--creator); }
 .pf-v5-c-button.pf-m-control { margin-left:6px; border:1px solid #8b93a8; }
-.pf-v5-c-button.pf-m-control::after, .pf-v5-c-button.pf-m-secondary::after { border-radius:10px; }
 .pf-v5-c-button.pf-m-control::after { border:0; }
+.pf-v5-c-button.pf-m-secondary { border:2px solid var(--ink); color:var(--ink); transition:background .2s, color .2s; }
+.pf-v5-c-button.pf-m-secondary::after { border:0; }
+.pf-v5-c-button.pf-m-secondary:hover { background:var(--pink); }
+
+/* Keycloak har ingen Instagram-ikon för vår egen provider, så kuben byts mot en */
+#kc-social-providers a { border-radius:10px; }
+#social-instagram img { display:none; }
+#social-instagram::before { content:""; flex:none; width:22px; height:22px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d3237a' stroke-width='2.2'%3E%3Crect x='3' y='3' width='18' height='18' rx='5'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+@media (max-width:640px) {
+    #kc-header { padding:14px 18px; }
+    .pf-v5-c-login__main { margin-top:64px; transform-origin:50% -64px; }
+    #kc-page-title { font-size:36px; }
+}
+@media (prefers-reduced-motion:reduce) { body::before, .pf-v5-c-login__main { animation:none; } }
